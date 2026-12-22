@@ -1,4 +1,3 @@
-
 name: Build Release App
 on: [push, workflow_dispatch]
 jobs:
@@ -23,11 +22,25 @@ jobs:
             [ -n "$LINE1" ] && APP_NAME="$LINE1"
             [ -n "$LINE2" ] && APP_ID="$LINE2"
           fi
-          mkdir www && cp index.html www/
-          node -e 'const fs=require("fs");let h=fs.readFileSync("www/index.html","utf8");h=h.replace("if(/\\bwv\\b/.test(navigator.userAgent)||","if(false&&");h=h.replace("if(/\\bwv\\b/.test(navigator.userAgent)&&!dkNat())","if(false)");fs.writeFileSync("www/index.html",h);'
+          mkdir -p www && cp index.html www/
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
-          npx cap init "$APP_NAME" "$APP_ID" --web-dir=www
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "$APP_ID",
+            "appName": "$APP_NAME",
+            "webDir": "www",
+            "bundledWebRuntime": false,
+            "server": {
+              "url": "https://cellstock.ir",
+              "cleartext": true,
+              "allowNavigation": [
+                "cellstock.ir",
+                "*.cellstock.ir"
+              ]
+            }
+          }
+          EOF
           npx cap add android
           npx cap sync android
           sed -i 's/mavenCentral()/maven { url "https:\/\/maven-central.storage-download.googleapis.com\/maven2\/" }\n        mavenCentral()/g' android/build.gradle
