@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CellStock | بازار تخصصی موبایل</title>
+<meta name="claude:search" content="CellStock یک بازار آنلاین فارسی برای خرید و فروش موبایل، لوازم جانبی و قطعات است. همکاران آگهی ثبت می‌کنند، مشتری‌ها آگهی‌ها را فیلتر می‌کنند و از چت داخلی استفاده می‌کنند. طراحی شبیه دیوار با رنگ سبز.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F5F7;
+    --surface: #FFFFFF;
+    --surface-2: #F9FAFB;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --border: #E5E7EB;
+    --brand: #059669;
+    --brand-dark: #047857;
+    --brand-soft: #ECFDF5;
+    --accent: #2563EB;
+    --accent-soft: #EFF6FF;
+    --warn: #D97706;
+    --warn-soft: #FFFBEB;
+    --danger: #DC2626;
+    --danger-soft: #FEF2F2;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: 'Vazirmatn', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--ink);
+    direction: rtl; text-align: right; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding-bottom: 84px; }
+  body.modal-open { overflow: hidden; }
+  @media (min-width: 768px) { body { padding-bottom: 36px; } }
+  button, input, select, textarea { font-family: inherit; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+
+  /* Minimal Sticky Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; height: 64px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 1.15rem; font-weight: 900; color: var(--ink);
+    cursor: pointer; white-space: nowrap;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), #10B981);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 900;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  }
+  .search-wrap {
+    flex: 1; max-width: 460px; position: relative; display: none;
+  }
+  @media (min-width: 768px) { .search-wrap { display: block; } }
+  .search-wrap input {
+    width: 100%; height: 42px; padding: 0 40px 0 14px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 0.88rem; color: var(--ink);
+    outline: none; transition: all .15s;
+  }
+  .search-wrap input:focus { background: #fff; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  .search-icon { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 0.95rem; pointer-events: none; }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .desktop-nav { display: none; align-items: center; gap: 4px; }
+  @media (min-width: 960px) { .desktop-nav { display: flex; } }
+  .nav-btn {
+    border: none; background: transparent; color: var(--ink-2);
+    padding: 8px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+    cursor: pointer; position: relative; transition: all .15s;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .nav-btn.active { background: var(--brand-soft); color: var(--brand-dark); }
+  .nav-badge {
+    position: absolute; top: 3px; left: 3px;
+    background: var(--danger); color: #fff;
+    font-size: 0.65rem; min-width: 17px; height: 17px;
+    border-radius: 99px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 4px; font-weight: 800;
+  }
+
+  /* Views */
+  .view { display: none; padding-top: 14px; }
+  .view.active { display: block; }
+
+  /* Mobile Search */
+  .mobile-search { margin-bottom: 10px; position: relative; }
+  @media (min-width: 768px) { .mobile-search { display: none; } }
+  .mobile-search input {
+    width: 100%; height: 42px; padding: 0 38px 0 12px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: #fff; font-size: 0.88rem; outline: none;
+  }
+
+  /* Clean Category & Filter Bar */
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .chips {
+    display: flex; gap: 7px; overflow-x: auto; padding: 2px 0;
+    scrollbar-width: none; flex: 1;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    background: #fff; border: 1px solid var(--border); color: var(--ink-2);
+    padding: 7px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all .15s;
+  }
+  .chip:hover { border-color: #CBD5E1; color: var(--ink); }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .filter-toggle-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--ink);
+    padding: 7px 14px; border-radius: 10px; font-size: 0.83rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .advanced-filters {
+    display: none; background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 12px; margin-bottom: 14px;
+    grid-template-columns: repeat(2, 1fr); gap: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+  .advanced-filters.open { display: grid; }
+  @media (min-width: 768px) { .advanced-filters { grid-template-columns: repeat(4, 1fr); } }
+  .advanced-filters select {
+    padding: 9px 10px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface-2); font-size: 0.84rem; outline: none;
+  }
+
+  /* Subtle Role Strip */
+  .role-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8px 12px; border-radius: 10px;
+    margin-bottom: 14px; font-size: 0.8rem; font-weight: 700;
+    border: 1px solid var(--border); background: #fff; color: var(--ink-2);
+  }
+  .role-strip.partner { background: var(--brand-soft); border-color: #A7F3D0; color: #065F46; }
+  .role-strip.admin { background: var(--warn-soft); border-color: #FDE68A; color: #92400E; }
+
+  /* Divar-inspired Modern Listing Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  @media (min-width: 680px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-md); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #CBD5E1; }
+  .card.is-sold { opacity: 0.7; filter: grayscale(0.45); }
+  .card-img {
+    position: relative; aspect-ratio: 4 / 3; background: #0F172A;
+    overflow: hidden; cursor: pointer;
+  }
+  .card-img img, .card-img svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-badges { position: absolute; top: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 4px; z-index: 2; }
+  .badge {
+    font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+    background: rgba(15, 23, 42, 0.78); color: #fff; backdrop-filter: blur(4px);
+  }
+  .badge.new { background: rgba(37, 99, 235, 0.92); }
+  .badge.discount { background: var(--danger); }
+  .badge.installment { background: var(--warn); color: #fff; }
+  .badge.pending { background: var(--warn); }
+  .badge.suspended { background: var(--danger); }
+  .sold-overlay {
+    position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 3;
+  }
+  .sold-stamp {
+    background: var(--danger); color: #fff; font-weight: 900; font-size: 0.95rem;
+    padding: 4px 14px; border-radius: 8px; border: 2px solid #fff; transform: rotate(-8deg);
+  }
+  .card-body { padding: 10px 11px 11px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card-title {
+    font-size: 0.88rem; font-weight: 800; margin: 0; color: var(--ink);
+    cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 2.6em;
+  }
+  .card-specs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .spec { font-size: 0.68rem; background: var(--surface-2); color: var(--ink-2); padding: 2px 6px; border-radius: 5px; border: 1px solid #F1F5F9; }
+  .price-stack { margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .price-lbl { font-size: 0.68rem; color: var(--ink-3); }
+  .price-val { font-size: 0.92rem; font-weight: 900; color: var(--ink); }
+  .price-val.partner { color: var(--brand-dark); }
+  .price-old { font-size: 0.7rem; text-decoration: line-through; color: var(--ink-3); }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; margin-top: 6px; font-size: 0.7rem; color: var(--ink-3);
+  }
+  .card-chat-btn {
+    width: 100%; margin-top: 6px; padding: 7px 10px;
+    border: 1px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark);
+    border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: all .15s;
+  }
+  .card-chat-btn:hover { background: var(--brand); color: #fff; }
+  .card-chat-btn:disabled { border-color: var(--border); background: var(--surface-2); color: var(--ink-3); cursor: not-allowed; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 10px; padding: 9px 14px;
+    font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all .15s;
+  }
+  .btn-brand { background: var(--brand); color: #fff; }
+  .btn-brand:hover { background: var(--brand-dark); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--ink); }
+  .btn-sm { padding: 6px 10px; font-size: 0.77rem; }
+  .btn-block { width: 100%; }
+
+  /* Panels & Forms */
+  .panel {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 18px;
+    box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .panel h2 { margin: 0 0 14px; font-size: 1.08rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 768px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+  .field-full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: var(--ink-2); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface-2); font-size: 0.87rem; outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    background: #fff; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+  .check-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .check-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 9px; font-size: 0.8rem; cursor: pointer;
+  }
+  .img-preview { width: 110px; height: 82px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); margin-top: 8px; }
+
+  /* Full Chat Inbox View */
+  .chat-shell {
+    display: grid; grid-template-columns: 1fr; gap: 12px; min-height: 460px;
+  }
+  @media (min-width: 768px) { .chat-shell { grid-template-columns: 300px 1fr; } }
+  .chat-threads {
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    overflow-y: auto; max-height: 480px; background: var(--surface-2);
+  }
+  .thread-item {
+    padding: 12px; border-bottom: 1px solid var(--border);
+    cursor: pointer; background: #fff; transition: background .12s;
+  }
+  .thread-item:hover, .thread-item.active { background: var(--brand-soft); }
+  .thread-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .thread-title { font-size: 0.84rem; font-weight: 800; color: var(--ink); }
+  .thread-sub { font-size: 0.74rem; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-pane {
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    display: flex; flex-direction: column; height: 480px; background: #fff; overflow: hidden;
+  }
+  .chat-pane-head {
+    padding: 11px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-2);
+  }
+  .chat-msgs {
+    flex: 1; padding: 14px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 8px; background: #F8FAFC;
+  }
+  .bubble {
+    max-width: 78%; padding: 9px 13px; border-radius: 14px;
+    font-size: 0.86rem; line-height: 1.5; position: relative;
+  }
+  .bubble.mine { align-self: flex-start; background: var(--brand); color: #fff; border-bottom-right-radius: 3px; }
+  .bubble.theirs { align-self: flex-end; background: #fff; color: var(--ink); border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+  .bubble-time { font-size: 0.65rem; opacity: 0.72; margin-top: 3px; display: block; text-align: left; }
+  .quick-replies { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 0; scrollbar-width: none; }
+  .quick-replies::-webkit-scrollbar { display: none; }
+  .qr-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink-2);
+    border-radius: 99px; padding: 4px 10px; font-size: 0.74rem; cursor: pointer; white-space: nowrap;
+  }
+  .qr-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .chat-compose {
+    display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); background: #fff;
+  }
+  .chat-compose input {
+    flex: 1; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface-2); font-size: 0.86rem; outline: none;
+  }
+
+  /* Listing Detail Drawer/Modal (with embedded Chat!) */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    z-index: 1000; align-items: flex-end; justify-content: center;
+    backdrop-filter: blur(3px);
+  }
+  @media (min-width: 768px) { .modal-bg { align-items: center; padding: 20px; } }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    background: #fff; width: 100%; max-width: 820px; max-height: 92vh;
+    border-radius: 22px 22px 0 0; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 768px) { .modal-sheet { border-radius: 20px; } }
+  .modal-head {
+    padding: 13px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-close {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: var(--surface-2); font-size: 1.2rem; cursor: pointer; color: var(--ink-2);
+  }
+  .modal-body { overflow-y: auto; padding: 16px; flex: 1; }
+  .detail-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 768px) { .detail-grid { grid-template-columns: 1.15fr 1fr; } }
+  .detail-media { border-radius: 14px; overflow: hidden; background: #0F172A; aspect-ratio: 4/3; }
+  .detail-media img, .detail-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .inline-chat-box {
+    margin-top: 16px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  }
+
+  /* Admin Stats & Tabs */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--ink); }
+  .stat-lbl { font-size: 0.74rem; color: var(--ink-2); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tab-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink-2);
+    padding: 7px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .admin-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface-2); margin-bottom: 9px;
+  }
+  .log-item {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 0.82rem;
+  }
+
+  /* Mobile Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 0 8px;
+  }
+  @media (min-width: 768px) { .bottom-nav { display: none; } }
+  .bottom-nav button {
+    border: none; background: transparent; color: var(--ink-3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 0.68rem; font-weight: 700; cursor: pointer; position: relative;
+  }
+  .bottom-nav button.active { color: var(--brand-dark); }
+  .plus-fab {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--brand), #10B981); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-top: -16px;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 99px;
+    font-size: 0.82rem; font-weight: 700; z-index: 1200; display: none;
+    box-shadow: var(--shadow-md);
+  }
+  .toast.show { display: block; }
+[data-sx="0"][data-sx="0"][data-sx="0"]{top:0;left:calc(50% - 22px);}
+[data-sx="1"][data-sx="1"][data-sx="1"]{max-width:460px;}
+[data-sx="2"][data-sx="2"][data-sx="2"]{grid-column:1/-1;text-align:center;color:var(--ink-2);}
+[data-sx="3"][data-sx="3"][data-sx="3"]{color:var(--brand-dark);background:var(--brand-soft);}
+[data-sx="4"][data-sx="4"][data-sx="4"]{color:var(--brand-dark);}
+[data-sx="5"][data-sx="5"][data-sx="5"]{display:flex;flex-direction:column;gap:10px;}
+[data-sx="6"][data-sx="6"][data-sx="6"]{font-size:0.84rem;color:var(--ink-2);}
+[data-sx="7"][data-sx="7"][data-sx="7"]{margin:0;font-size:0.88rem;color:var(--ink-2);}
+[data-sx="8"][data-sx="8"][data-sx="8"]{background:var(--surface-2);padding:10px 12px;border-radius:12px;border:1px solid var(--border);}
+[data-sx="9"][data-sx="9"][data-sx="9"]{margin-top:4px;}
+[data-sx="10"][data-sx="10"][data-sx="10"]{display:flex;gap:8px;}
+[data-sx="11"][data-sx="11"][data-sx="11"]{font-size:0.74rem;color:var(--brand-dark);}
+[data-sx="12"][data-sx="12"][data-sx="12"]{height:190px;}
+[data-sx="13"][data-sx="13"][data-sx="13"]{padding:12px;text-align:center;font-size:0.84rem;background:var(--accent-soft);color:var(--accent);}
+[data-sx="14"][data-sx="14"][data-sx="14"]{color:var(--ink-2);}
+[data-sx="15"][data-sx="15"][data-sx="15"]{font-size:0.68rem;color:var(--ink-3);}
+[data-sx="16"][data-sx="16"][data-sx="16"]{color:var(--ink-3);}
+[data-sx="17"][data-sx="17"][data-sx="17"]{font-size:0.74rem;color:var(--ink-2);}
+[data-sx="18"][data-sx="18"][data-sx="18"]{margin:0 0 12px;font-size:0.82rem;color:var(--warn);}
+[data-sx="19"][data-sx="19"][data-sx="19"]{background:var(--ink)}
+[data-sx="20"][data-sx="20"][data-sx="20"]{display:flex;gap:6px;flex-wrap:wrap;}
+[data-sx="21"][data-sx="21"][data-sx="21"]{padding:4px 6px;border-radius:8px;border:1px solid var(--border);}
+[data-sx="22"][data-sx="22"][data-sx="22"]{font-size:0.78rem;color:var(--ink-2);}
+[data-sx="23"][data-sx="23"][data-sx="23"]{display:flex;gap:6px;}
+[data-sx="24"][data-sx="24"][data-sx="24"]{padding:6px 8px;border-radius:8px;border:1px solid var(--border);}
+[data-sx="25"][data-sx="25"][data-sx="25"]{margin-bottom:12px;}
+[data-sx="26"][data-sx="26"][data-sx="26"]{font-size:0.8rem;color:var(--warn);margin:10px 0 0;}
+[data-sx="27"][data-sx="27"][data-sx="27"]{margin-top:10px;}
+[data-sx="28"][data-sx="28"][data-sx="28"]{font-size:0.78rem;color:var(--ink-2);margin:10px 0 6px;}
+[data-sx="29"][data-sx="29"][data-sx="29"]{margin:0 0 10px;font-size:0.86rem;color:var(--ink-2);}
+[data-sx="30"][data-sx="30"][data-sx="30"]{font-size:0.78rem;color:var(--warn);margin:0 0 8px;}
+[data-sx="31"][data-sx="31"][data-sx="31"]{margin-top:10px;text-align:center;font-size:0.8rem;color:var(--ink-2);}
+[data-sx="32"][data-sx="32"][data-sx="32"]{margin-top:8px;}
+/* نیازمندی */
+.kind-switch { display: flex; gap: 6px; margin-bottom: 12px; }
+.kind-switch .tab-btn { flex: 1; max-width: 220px; }
+.badge.wanted { background: var(--accent); }
+.card.wanted { border-color: #BFDBFE; }
+.price-val.budget { color: var(--accent); }
+.advanced-filters input { min-width: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-size: 0.84rem; outline: none; }
+.chat-note { padding: 6px 12px; font-size: 0.72rem; color: var(--ink-2); background: var(--warn-soft); }
+[data-hidden]{display:none !important}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0;}
+.cat-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;font:inherit;font-size:0.8rem;cursor:pointer;}
+.cat-tile:active{border-color:var(--brand);background:var(--brand-soft);}
+.cat-ico{font-size:1.7rem;line-height:1;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="logo" data-click="view" data-arg="home">
+      <span class="logo-mark"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M24 8a11 11 0 1 0 0 16"/><rect x="15" y="11" width="8" height="10" rx="2" stroke-width="2"/></svg></span>
+      <span>CellStock</span>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="topSearch" placeholder="جستجو در آگهی‌ها (آیفون 13، A54، ال‌سی‌دی...)">
+    </div>
+
+    <nav class="desktop-nav">
+      <button class="nav-btn active" data-view="home">آگهی‌ها</button>
+      <button class="nav-btn" data-view="partner">ثبت آگهی</button>
+      <button class="nav-btn" data-view="chat">چت <span id="chatBadge" class="nav-badge" data-hidden>0</span></button>
+      <button class="nav-btn" data-view="admin">مدیریت</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="btn btn-brand btn-sm" id="loginBtn" data-click="auth">ورود / ثبت‌نام</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="mobile-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="mobSearch" placeholder="جستجو در CellStock...">
+    </div>
+
+    <div id="roleStrip" class="role-strip partner"></div>
+
+    <div class="kind-switch" id="kindSwitch">
+      <button type="button" class="tab-btn active" data-click="kind" data-arg="sale">آگهی‌های فروش</button>
+      <button type="button" class="tab-btn" data-click="kind" data-arg="wanted">نیازمندی‌ها</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="catChips">
+        <button class="chip active" data-click="cat" data-arg="">همه</button>
+        <button class="chip" data-click="cat" data-arg="new">📱 گوشی نو</button>
+        <button class="chip" data-click="cat" data-arg="used">🔄 کارکرده</button>
+        <button class="chip" data-click="cat" data-arg="accessory">🎧 لوازم جانبی</button>
+        <button class="chip" data-click="cat" data-arg="part">🔧 قطعه</button>
+      </div>
+      <button class="filter-toggle-btn" data-click="filters">
+        <span>⚙️</span><span>فیلترها</span>
+      </button>
+    </div>
+
+    <div id="advFilters" class="advanced-filters">
+      <select id="fBrand"></select>
+      <select id="fStorage"></select>
+      <select id="fColor"></select>
+      <input type="text" id="fModel" placeholder="مدل (مثلاً S24)" maxlength="60">
+      <input type="text" id="fCity" placeholder="شهر" maxlength="40">
+      <input id="fMin" type="number" min="0" placeholder="از قیمت / بودجه">
+      <input id="fMax" type="number" min="0" placeholder="تا قیمت / بودجه">
+      <select id="fSale">
+        <option value="">همه شرایط فروش</option>
+        <option value="cash">نقد</option>
+        <option value="installment">قسطی</option>
+      </select>
+      <select id="fSort">
+        <option value="newest">جدیدترین</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="expensive">گران‌ترین</option>
+        <option value="discount">بیشترین تخفیف</option>
+      </select>
+    </div>
+
+    <div id="dynFilter"></div>
+    <div id="listingsGrid" class="grid"></div>
+  </section>
+
+  <!-- PARTNER / CREATE LISTING VIEW -->
+  <section id="view-partner" class="view">
+    <div class="panel" id="partnerPanel"></div>
+  </section>
+
+  <!-- CHAT INBOX VIEW -->
+  <section id="view-chat" class="view">
+    <div class="panel">
+      <h2>💬 چت‌های من (بدون نمایش شماره تماس)</h2>
+      <div id="chatInbox"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="view-admin" class="view">
+    <div class="panel">
+      <h2>👑 پنل مدیریت CellStock</h2>
+      <div id="adminPanel"></div>
+    </div>
+  </section>
+</main>
+
+<!-- LISTING DETAIL MODAL (With Integrated Divar-Style Chat!) -->
+<div class="modal-bg" id="detailModal" data-click="backdrop" data-arg="detailModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <strong id="detailTitleHead">جزئیات آگهی</strong>
+      <button class="modal-close" data-click="close" data-arg="detailModal">×</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="active" data-view="home"><span>🏠</span><span>آگهی‌ها</span></button>
+  <button data-view="chat"><span>💬</span><span>چت</span><span id="chatBadgeM" class="nav-badge" data-hidden data-sx="0">0</span></button>
+  <button data-view="partner"><span class="plus-fab">+</span><span>ثبت</span></button>
+  <button data-view="admin"><span>👑</span><span>مدیریت</span></button>
+  <button data-click="auth"><span>👤</span><span>حساب</span></button>
+</nav>
+
+<div class="modal-bg" id="accountModal" data-click="backdrop" data-arg="accountModal">
+  <div class="modal-sheet" data-sx="1">
+    <div class="modal-head"><strong>👤 حساب کاربری</strong><button class="modal-close" data-click="close" data-arg="accountModal">×</button></div>
+    <div class="modal-body" id="accountBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEFAULT_OPTIONS = {
+  brands: ['Samsung', 'Apple', 'Xiaomi', 'Poco', 'Honor', 'Realme'],
+  storages: ['64GB', '128GB', '256GB', '512GB', '1TB'],
+  rams: ['4GB', '6GB', '8GB', '12GB'],
+  colors: ['مشکی', 'سفید', 'آبی', 'سبز', 'تیتانیوم'],
+  repairs: ['بدون بازشدگی (پلمپ)', 'ال‌سی‌دی تعویض', 'باتری تعویض', 'فلت شارژ تعویض', 'گلس فنی تعویض']
+};
+
+const DEFAULT_PARTNERS = [
+  { id: 1, name: 'موبایل پارسامهر', city: 'تهران', status: 'verified', autoPublish: false },
+  { id: 2, name: 'تکنو موبایل', city: 'اصفهان', status: 'verified', autoPublish: true },
+  { id: 3, name: 'موبایل رضا', city: 'شیراز', status: 'pending', autoPublish: false }
+];
+
+const DEFAULT_LISTINGS = [
+  {
+    id: 101, title: 'سامسونگ Galaxy A12 کارکرده تمیز', type: 'used', brand: 'Samsung', model: 'Galaxy A12',
+    storage: '64GB', ram: '4GB', color: 'مشکی', battery: 88, registry: 'دارد (انتقال آماده)',
+    saleMode: 'both', repairs: ['بدون بازشدگی (پلمپ)'], note: 'در حد نو، کارتن و شارژر اصلی، مهلت تست ۴۸ ساعته.',
+    priceCustomer: 6800000, pricePartner: 6200000, discount: 10, sold: false, status: 'published',
+    seller: 'موبایل پارسامهر', city: 'تهران', createdAt: 'دقایقی پیش', image: ''
+  },
+  {
+    id: 102, title: 'آیفون 13 نرمال CH/A در حد آک', type: 'used', brand: 'Apple', model: 'iPhone 13',
+    storage: '128GB', ram: '4GB', color: 'آبی', battery: 91, registry: 'دارد (انتقال آماده)',
+    saleMode: 'cash', repairs: ['باتری تعویض'], note: 'باتری اورجینال تعویض شده، بدون خط و خش، پارت نامبر CH/A.',
+    priceCustomer: 39500000, pricePartner: 37800000, discount: 5, sold: false, status: 'published',
+    seller: 'تکنو موبایل', city: 'اصفهان', createdAt: '۱ ساعت پیش', image: ''
+  },
+  {
+    id: 103, title: 'شیائومی Redmi Note 12 آکبند پلمپ', type: 'new', brand: 'Xiaomi', model: 'Redmi Note 12',
+    storage: '128GB', ram: '6GB', color: 'سبز', battery: 100, registry: 'رجیستر شرکتی',
+    saleMode: 'installment', repairs: ['بدون بازشدگی (پلمپ)'], note: 'پلمپ شرکتی با ۱۸ ماه گارانتی معتبر و فروش اقساطی با چک.',
+    priceCustomer: 9200000, pricePartner: 8650000, discount: 0, sold: false, status: 'published',
+    seller: 'موبایل پارسامهر', city: 'تهران', createdAt: '۳ ساعت پیش', image: ''
+  },
+  {
+    id: 104, title: 'ال‌سی‌دی اورجینال سامسونگ A54 با فریم', type: 'part', brand: 'Samsung', model: 'Galaxy A54',
+    storage: '', ram: '', color: 'مشکی', battery: 0, registry: '',
+    saleMode: 'cash', repairs: [], note: 'سوکت فابریک، کیفیت رنگ اصلی، تست‌شده برای همکاران تعمیرکار.',
+    priceCustomer: 3850000, pricePartner: 3400000, discount: 0, sold: false, status: 'published',
+    seller: 'تکنو موبایل', city: 'اصفهان', createdAt: 'امروز', image: ''
+  },
+  {
+    id: 105, title: 'آیفون 15 پرو تیتانیوم نچرال 256', type: 'used', brand: 'Apple', model: 'iPhone 15 Pro',
+    storage: '256GB', ram: '8GB', color: 'تیتانیوم', battery: 96, registry: 'بدون رجیستر',
+    saleMode: 'cash', repairs: ['بدون بازشدگی (پلمپ)'], note: 'خیلی تمیز، سایکل زیر ۹۰، بدون کوچک‌ترین نقطه.',
+    priceCustomer: 68500000, pricePartner: 66000000, discount: 0, sold: true, status: 'published',
+    seller: 'موبایل پارسامهر', city: 'تهران', createdAt: 'دیروز', image: ''
+  }
+];
+
+const DEMO_WANTED = [
+  { id: 201, kind: 'wanted', title: 'خریدار Samsung S24 Ultra ظرفیت 256 گیگ رنگ سفید هستم', category: 'phone', type: 'used', condition: 'any', brand: 'Samsung', model: 'Galaxy S24 Ultra',
+    storage: '256GB', ram: '12GB', color: 'سفید', city: 'تهران', budget: 60000000, note: 'سالم و بدون تعمیر، ترجیحاً با کارتن.', closed: false, status: 'published', seller: 'کاربر 4821', createdAt: 'امروز', image: '' },
+  { id: 202, kind: 'wanted', title: 'نیازمند ال‌سی‌دی اورجینال iPhone 13', category: 'part', type: 'part', condition: 'new', brand: 'Apple', model: 'iPhone 13',
+    storage: '', ram: '', color: '', city: 'اصفهان', budget: 5500000, note: '', closed: false, status: 'published', seller: 'تکنو موبایل', store: 'تکنو موبایل', createdAt: 'دیروز', image: '' }
+];
+
+const DEFAULT_CHATS = [
+  {
+    id: 5001, listingId: 101, listingTitle: 'سامسونگ Galaxy A12 کارکرده تمیز',
+    seller: 'موبایل پارسامهر', unread: 1,
+    messages: [
+      { mine: false, text: 'سلام، گوشی موجوده. در حد نو و انتقال مالکیت آماده‌ست.', time: '۱۲:۰۵' },
+      { mine: true, text: 'سلام همکار عزیز، قیمت همکاری با تخفیف آخرش چنده؟', time: '۱۲:۰۷' }
+    ]
+  }
+];
+
+const KEY = 'ss_modern_v1_';
+function load(k, fb) { try { const r = localStorage.getItem(KEY + k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } }
+function save(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch(e) { toast('فضای مرورگر پر است'); } }
+
+/* حالت پیش‌فرض: اتصال کامل به API (/api). DEMO: true فقط برای پیش‌نمایش رابط بدون سرور است
+   (داده‌ها در LocalStorage می‌مانند و هیچ امنیت واقعی ندارد) — هرگز روی سایت واقعی روشن نکنید. */
+const CONFIG = { API_BASE: '/api', DEMO: false };
+const DEMO = CONFIG.DEMO === true;
+if (!DEMO) { try { ['token', 'user', 'users', 'listings', 'partners', 'chats'].forEach(k => localStorage.removeItem(KEY + k)); } catch (e) {} }   // داده‌های قدیمیِ مرورگر دیگر استفاده نمی‌شوند
+let state = {
+  loaded: DEMO,
+  kind: 'sale',
+  formKind: 'sale',
+  adminChat: null,
+  cat: '',
+  search: '',
+  options: load('options', DEFAULT_OPTIONS),
+  partners: DEMO ? load('partners', DEFAULT_PARTNERS) : [],
+  listings: DEMO ? load('listings', DEFAULT_LISTINGS) : [],
+  chats: DEMO ? load('chats', DEFAULT_CHATS) : [],
+  activeChatId: DEMO ? 5001 : null,
+  openDetailId: null,
+  adminTab: 'pending',
+  editId: null,
+  tempImg: ''
+};
+
+const fmt = n => (Number(n) || 0).toLocaleString('en-US') + ' تومان';
+const finalPrice = (p, d) => d > 0 ? Math.round(p * (100 - d) / 100) : p;
+const MY_NAME = 'موبایل پارسامهر';
+/* ===== DATA LAYER =====
+   حالت عادی: همه‌ی آگهی‌ها، فروشگاه‌ها و چت‌ها از API سرور می‌آیند (backend/API.md)؛ هیچ‌چیز مهم در LocalStorage نیست.
+   حالت DEMO (فقط پیش‌نمایش): همان رفتار قدیمی روی LocalStorage. */
+const Data = {
+  shared: !DEMO,
+  saveListings: () => { if (DEMO) save('listings', state.listings); },
+  savePartners: () => { if (DEMO) save('partners', state.partners); },
+  saveChats: () => { if (DEMO) save('chats', state.chats); },
+  async loadListings() { const d = await api('/listings/list', {}); state.listings = d.listings.map(normalizeListing).filter(Boolean); state.srv = null; },
+  async loadChats() { state.chats = state.sessionOK ? (await api('/chats/list', {})).chats : []; },
+  async loadStores() { state.partners = can('moderate') ? (await api('/admin/stores/list', {})).stores : []; },
+  async refresh() {
+    if (DEMO) return;
+    try { await Promise.all([this.loadListings(), this.loadChats(), this.loadStores()]); }
+    catch (e) { if (e.status !== 401) toast(e.message); }
+    state.loaded = true; updateChatBadge();
+  }
+};
+function upsertListing(l) { state.srv = null; const n = normalizeListing(l); const i = state.listings.findIndex(x => x.id === n.id); if (i >= 0) state.listings[i] = n; else state.listings.unshift(n); }
+function upsertChat(c) { state.chats = [c, ...state.chats.filter(x => x.id !== c.id)]; }
+const fmtTime = t => typeof t === 'number' ? new Date(t).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : (t || '');
+function timeAgo(v) {
+  if (typeof v !== 'number') return v || 'امروز';
+  const sec = Math.max(0, (Date.now() - v) / 1000), f = n => Math.floor(n).toLocaleString('fa-IR');
+  return sec < 60 ? 'همین الان' : sec < 3600 ? f(sec / 60) + ' دقیقه پیش' : sec < 86400 ? f(sec / 3600) + ' ساعت پیش' : f(sec / 86400) + ' روز پیش';
+}
+/* ===== PERMISSIONS =====
+   نقش فقط از نشست تاییدشده می‌آید (state.role یک getter است و قابل ذخیره/انتخاب از سمت کاربر نیست).
+   توجه: این بررسی‌ها فقط کنترل رابط کاربری‌اند؛ اعمال واقعی دسترسی فقط روی سرور (/admin/*) انجام می‌شود. */
+const PERMS = {
+  guest: [],
+  customer: ['chat', 'buy', 'post'],
+  partner: ['chat', 'buy', 'post', 'partnerPrice', 'postPartnerPrice'],
+  admin: ['chat', 'buy', 'post', 'partnerPrice', 'postPartnerPrice', 'moderate']
+};
+const can = p => (PERMS[state.role] || []).includes(p);
+const canPost = () => can('post');
+// حالت واقعی: مالکیت/اجازه فقط از پاسخ سرور (mine/canManage) می‌آید؛ مالک هرگز در کلاینت تعیین نمی‌شود
+// همان قاعده‌ی سرور: آگهی فروشگاهی فقط عضو فعلی فروشگاه؛ شخصی فقط ثبت‌کننده (در DEMO فقط شبیه‌سازی است)
+const isOwner = it => !!state.user && (DEMO
+  ? (it.store ? (state.role === 'partner' && state.user.storeName === it.store)
+    : it.owner ? it.owner === state.user.phone : (state.role === 'partner' && state.user.storeName === MY_NAME && it.seller === MY_NAME))
+  : it.mine === true);
+const canManage = it => DEMO ? (can('moderate') || (can('post') && isOwner(it))) : (can('post') && it.canManage === true);
+const myStore = () => state.user && state.user.storeName ? state.partners.find(p => p.name === state.user.storeName && p.status === 'verified') : null;
+const autoPublishes = () => DEMO ? (can('moderate') || (state.role === 'partner' && !!myStore()?.autoPublish)) : !!(state.user && state.user.autoPublish);
+const sellerName = () => can('moderate') ? 'مدیر CellStock'
+  : state.role === 'partner' ? (state.user.storeName || 'همکار ' + String(state.user.phone).slice(-4))
+  : 'کاربر ' + String(state.user.phone).slice(-4);
+function requireAdmin() { if (can('moderate')) return true; toast('دسترسی ندارید'); return false; }
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAFE_IMG = /^(?:data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+|\/api\/listings\/\d+\/image\?v=\d+)$/;
+const safeImg = v => (typeof v === 'string' && SAFE_IMG.test(v)) ? v : '';
+const num = v => Number.isFinite(Number(v)) ? Number(v) : 0;
+function normalizeListing(x) {
+  if (!x || typeof x !== 'object') return null;
+  return { ...x, kind: x.kind === 'wanted' ? 'wanted' : 'sale', budget: num(x.budget), id: num(x.id), battery: num(x.battery), discount: Math.min(90, Math.max(0, num(x.discount))),
+    priceCustomer: num(x.priceCustomer), ...('pricePartner' in x ? { pricePartner: num(x.pricePartner) } : {}), image: safeImg(x.image),
+    repairs: Array.isArray(x.repairs) ? x.repairs.map(String) : [] };
+}
+if (DEMO && !load('wanted_seeded', false)) { state.listings = [...state.listings, ...DEMO_WANTED]; save('listings', state.listings); save('wanted_seeded', true); }
+state.listings = state.listings.map(normalizeListing).filter(x => x && x.id);
+const isWanted = x => x.kind === 'wanted';
+const CONDITION_LABEL = { any: 'نو یا کارکرده', new: 'فقط نو', used: 'فقط کارکرده' };
+// جست‌وجو: یکسان‌سازی ارقام فارسی/عربی و «ی/ک» عربی؛ همه‌ی کلمات باید پیدا شوند
+const norm = v => faDigits(String(v ?? '')).replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase().trim();
+// خطای ۴۰۳ یعنی دسترسی ما در سرور عوض شده (مثلاً خروج از فروشگاه): نشست و داده‌ها دوباره خوانده می‌شوند
+function onActionError(e) { toast(e.message); if (!DEMO && e.status === 403) refreshMe(); }
+const renderBubbles = ms => ms.map(m => `<div class="bubble ${m.mine ? 'mine' : 'theirs'}">${esc(m.text)}<span class="bubble-time">${esc(fmtTime(m.time))}</span></div>`).join('');
+/* ===== AUTH (OTP) ===== */
+/* حالت نمایشی (DEMO) فقط شبیه‌سازی رابط است و هیچ امنیت واقعی ندارد.
+   در حالت نمایشی «مدیر» فقط روی کامپیوتر خودتان (localhost یا فایل محلی) و فقط با شماره‌ی زیر فعال است؛ روی دامنه‌ی عمومی هرگز. */
+const DEMO_ADMIN_PHONES = ['09120000000'];
+const DEMO_STORE_PHONE = '09120000002';
+const LOCAL_PREVIEW = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+try { localStorage.removeItem(KEY + 'role'); } catch (e) {}   // کلید قدیمیِ نقش: دیگر استفاده نمی‌شود
+state.user = null; state.sessionOK = false;
+Object.defineProperty(state, 'role', { enumerable: true, get() { return state.sessionOK && state.user ? state.user.role : 'guest'; } });
+state.users = load('users', [
+  { phone: '09120000001', role: 'customer', status: 'active', partnerRequest: true },
+  { phone: '09120000002', role: 'partner', status: 'active' },
+  { phone: '09120000003', role: 'customer', status: 'active' }
+]).filter(u => u && /^09\d{9}$/.test(u.phone)).map(u => ({ ...u, role: u.role === 'partner' ? 'partner' : 'customer' }));
+function demoAccount(phone) {
+  let u = state.users.find(x => x.phone === phone);
+  if (!u) { u = { phone, role: 'customer', status: 'active' }; state.users.push(u); save('users', state.users); }
+  const role = (LOCAL_PREVIEW && DEMO_ADMIN_PHONES.includes(phone)) ? 'admin' : (u.role === 'partner' ? 'partner' : 'customer');
+  return { phone, role, status: u.status || 'active', partnerRequest: !!u.partnerRequest, storeName: (role === 'partner' && phone === DEMO_STORE_PHONE) ? MY_NAME : '' };
+}
+let authPhone = '', authTimer = null, demoCode = '';
+const faDigits = v => String(v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+async function api(path, body) {
+  const h = { 'Content-Type': 'application/json', 'X-Requested-With': 'sellstock' };   // نشست در کوکی HttpOnly است؛ JS به آن دسترسی ندارد
+  let r;
+  try { r = await fetch(CONFIG.API_BASE + path, { method: 'POST', headers: h, body: JSON.stringify(body), credentials: 'same-origin' }); }
+  catch (e) { const er = new Error('ارتباط با سرور برقرار نشد'); er.status = 0; throw er; }
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && state.sessionOK) { clearSession(); setTimeout(onSessionChanged, 0); }   // نشست نامعتبر → مهمان
+  if (!r.ok) { const er = new Error(d.message || 'خطا در ارتباط با سرور'); er.status = r.status; throw er; }
+  return d;
+}
+function syncNav() {
+  const adminOk = can('moderate');
+  document.querySelectorAll('[data-view="admin"]').forEach(b => { b.toggleAttribute('data-hidden', !adminOk); });
+  const bn = document.querySelector('.bottom-nav');
+  if (bn) bn.style.gridTemplateColumns = 'repeat(' + (adminOk ? 5 : 4) + ', 1fr)';
+}
+function syncAuthUI() {
+  const lb = document.getElementById('loginBtn');
+  if (lb) lb.textContent = state.user ? '👤 حساب من' : 'ورود / ثبت‌نام';
+  syncNav();
+}
+function onSessionChanged() {
+  closeModal('detailModal'); state.editId = null; state.adminChat = null;
+  syncAuthUI();
+  const cur = document.querySelector('.view.active');
+  if (cur && cur.id === 'view-admin' && !can('moderate')) switchView('home');
+  renderRoleStrip(); renderListings(); renderPartnerPanel(); renderChatInbox(); renderAdmin();
+  if (!DEMO) Data.refresh().then(() => { renderListings(); renderPartnerPanel(); renderChatInbox(); renderAdmin(); });   // قیمت همکار/چت/مدیریت بعد از تغییر نشست از سرور
+}
+function applyUser(user) {
+  state.user = {
+    phone: String(user.phone), role: ['customer', 'partner', 'admin'].includes(user.role) ? user.role : 'customer',
+    partnerRequest: !!user.partnerRequest, storeName: user.storeName ? String(user.storeName) : '', autoPublish: !!user.autoPublish
+  };
+  state.sessionOK = true;
+  if (DEMO) save('user', { phone: state.user.phone });
+  onSessionChanged();
+}
+function clearSession() { state.user = null; state.sessionOK = false; if (DEMO) save('user', null); }
+async function logout() {
+  if (!DEMO) { try { await api('/auth/logout', {}); } catch (e) {} }          // ابطال نشست در سرور
+  clearSession(); closeModal('accountModal'); onSessionChanged(); toast('از حساب خارج شدید');
+}
+function openAuth() {
+  document.getElementById('accountModal').classList.add('open'); document.body.classList.add('modal-open');
+  renderAuth('phone');
+}
+function partnerReqHTML() {
+  if (!state.user || state.user.role !== 'customer') return '';
+  return state.user.partnerRequest
+    ? `<p data-sx='26'>⏳ درخواست همکاری شما در انتظار تایید مدیر است.</p>`
+    : `<button type='button' class='btn btn-outline btn-block' data-sx='27' data-click='requestPartner'>🤝 درخواست همکاری (دریافت قیمت همکار)</button>`;
+}
+async function requestPartner() {
+  try {
+    if (DEMO) { const u = state.users.find(x => x.phone === state.user.phone); if (u) { u.partnerRequest = true; save('users', state.users); } }
+    else await api('/me/partner-request', {});
+    state.user.partnerRequest = true; renderAuth(); toast('درخواست ثبت شد');
+  } catch (e) { toast(e.message); }
+}
+function restoreDemoSession() {
+  const sv = load('user', null);
+  if (sv && /^09\d{9}$/.test(sv.phone || '')) { const acc = demoAccount(sv.phone); if (acc.status !== 'blocked') { applyUser(acc); return; } }
+  clearSession(); onSessionChanged();
+}
+async function refreshMe() {
+  if (DEMO) { restoreDemoSession(); return; }
+  try { const d = await api('/auth/me', {}); applyUser(d.user); }              // نقش فقط از پاسخ سرور
+  catch (e) { clearSession(); if (e.status !== 401) toast('ارتباط با سرور برقرار نشد'); onSessionChanged(); }
+}
+function backToPhone() { renderAuth('phone'); }
+function renderAuth(step) {
+  clearInterval(authTimer);
+  const b = document.getElementById('accountBody');
+  if (state.user) {
+    const lbl = (ROLES.find(r => r[0] === state.user.role) || ROLES[1])[1];
+    b.innerHTML = `${state.user.role === 'partner' ? '<button type="button" class="tab-btn" data-click="sugOpen">پیشنهادهای من</button>' : ''}<div class='admin-row'><div><strong dir='ltr'>${esc(state.user.phone)}</strong><div data-sx='22'>${lbl}</div></div><button type='button' class='btn btn-outline btn-sm' data-click='logout'>خروج</button></div>` + partnerReqHTML() + (DEMO ? `<p data-sx='28'>حالت نمایشی: ورود فقط شبیه‌سازی است و هیچ امنیت واقعی ندارد.</p>` : '');
+    return;
+  }
+  if (step === 'code') {
+    b.innerHTML = `<form data-submit='verifyCode'><p data-sx='29'>کد ارسال‌شده به <strong dir='ltr'>${esc(authPhone)}</strong> را وارد کنید.</p>${DEMO ? `<p data-sx='30'>حالت نمایشی، کد: ${demoCode}</p>` : ''}<div class='field'><input id='authCode' type='text' inputmode='numeric' autocomplete='one-time-code' maxlength='6' dir='ltr' placeholder='کد تایید' required></div><button type='submit' class='btn btn-brand btn-block' data-sx='27'>تایید و ورود</button><div id='authTimer' data-sx='31'></div><button type='button' class='btn btn-outline btn-sm btn-block' data-sx='32' data-click='backToPhone'>تغییر شماره</button></form>`;
+    let left = 120;
+    const tick = () => {
+      const el = document.getElementById('authTimer');
+      if (!el) { clearInterval(authTimer); return; }
+      if (left > 0) el.textContent = 'ارسال مجدد تا ' + left + ' ثانیه دیگر';
+      else { el.innerHTML = `<button type='button' class='btn btn-outline btn-sm' data-click='resend'>ارسال مجدد کد</button>`; clearInterval(authTimer); }
+      left--;
+    };
+    tick(); authTimer = setInterval(tick, 1000);
+    setTimeout(() => document.getElementById('authCode')?.focus(), 50);
+    return;
+  }
+  b.innerHTML = `<form data-submit='sendCode'><p data-sx='29'>برای ورود یا ثبت‌نام، شماره موبایل خود را وارد کنید. کد تایید برایتان پیامک می‌شود.</p><div class='field'><label>شماره موبایل</label><input id='authPhone' type='tel' inputmode='numeric' dir='ltr' placeholder='09123456789' required></div><button id='authBtn' type='submit' class='btn btn-brand btn-block' data-sx='27'>دریافت کد تایید</button></form>`;
+  setTimeout(() => document.getElementById('authPhone')?.focus(), 50);
+}
+async function sendCode(resend) {
+  const phone = faDigits(resend ? authPhone : document.getElementById('authPhone').value).trim();
+  if (!/^09\d{9}$/.test(phone)) { toast('شماره موبایل معتبر نیست (مثل 09123456789)'); return; }
+  const btn = document.getElementById('authBtn'); if (btn) btn.disabled = true;
+  try {
+    if (DEMO) demoCode = String(Math.floor(10000 + Math.random() * 90000));
+    else await api('/auth/send-code', { phone });
+    authPhone = phone; renderAuth('code');
+    if (resend) toast('کد دوباره ارسال شد');
+  } catch (e) { toast(e.message); if (btn) btn.disabled = false; }
+}
+async function verifyCode() {
+  const code = faDigits(document.getElementById('authCode').value).trim();
+  if (!/^\d{4,6}$/.test(code)) { toast('کد تایید را درست وارد کنید'); return; }
+  try {
+    let d;
+    if (DEMO) {
+      if (code !== demoCode) throw new Error('کد اشتباه است');
+      const acc = demoAccount(authPhone);
+      if (acc.status === 'blocked') throw new Error('حساب شما مسدود شده است');
+      d = { user: acc };
+    } else d = await api('/auth/verify-code', { phone: authPhone, code });
+    closeModal('accountModal'); applyUser(d.user); toast('خوش آمدید');
+  } catch (e) { toast(e.message); }
+}
+const ROLES = [['guest','👀 مهمان','فقط قیمت مشتری، بدون چت'],['customer','👤 مشتری','قیمت مشتری و چت با فروشنده'],['partner','✅ همکار تاییدشده','قیمت همکار، ثبت و ویرایش آگهی'],['admin','👑 مدیر (مالک)','تایید آگهی‌ها و همکاران']];
+const nowTime = () => new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function updateChatBadge() {
+  const total = state.chats.reduce((s, c) => s + (c.unread || 0), 0);
+  ['chatBadge', 'chatBadgeM'].forEach(id => { const b = document.getElementById(id); if (!b) return; b.toggleAttribute('data-hidden', !(total > 0)); b.style.display = total > 0 ? 'inline-flex' : 'none'; b.textContent = total; });
+}
+
+function renderRoleStrip() {
+  const el = document.getElementById('roleStrip');
+  el.className = 'role-strip ' + state.role;
+  const txt = {
+    guest: '👀 مهمان: فقط مشاهده آگهی‌ها. برای چت، خرید و ثبت آگهی وارد شوید.',
+    customer: '👤 کاربر: چت و خرید فعال است و می‌توانید آگهی ثبت کنید (بعد از تایید مدیر منتشر می‌شود).',
+    partner: '✅ همکار تاییدشده: قیمت همکاری نمایش داده می‌شود و می‌توانید آگهی ثبت کنید.',
+    admin: '👑 مدیر کل: تایید آگهی‌ها، همکاران و کاربران زیرمجموعه.'
+  };
+  el.innerHTML = `<span>${txt[state.role]}</span>`;
+}
+
+function populateFilters() {
+  document.getElementById('fBrand').innerHTML = '<option value="">همه برندها</option>' + state.options.brands.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('fStorage').innerHTML = '<option value="">همه حافظه‌ها</option>' + state.options.storages.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  document.getElementById('fColor').innerHTML = '<option value="">همه رنگ‌ها</option>' + state.options.colors.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+}
+
+function setCat(val) {
+  state.cat = val;
+  const map = ['', 'new', 'used', 'accessory', 'part'];
+  document.querySelectorAll('#catChips .chip').forEach((c, i) => c.classList.toggle('active', map[i] === val));
+  renderListings();
+}
+
+function setKind(kind) {
+  state.kind = kind === 'wanted' ? 'wanted' : 'sale';
+  const w = state.kind === 'wanted';
+  document.querySelectorAll('#kindSwitch .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.arg === state.kind));
+  document.getElementById('fSale').toggleAttribute('data-hidden', w);
+  const sort = document.getElementById('fSort'), keep = sort.value;
+  sort.innerHTML = '<option value="newest">جدیدترین</option>' + (w
+    ? '<option value="cheap">کمترین بودجه</option><option value="expensive">بیشترین بودجه</option>'
+    : '<option value="cheap">ارزان‌ترین</option><option value="expensive">گران‌ترین</option><option value="discount">بیشترین تخفیف</option>');
+  sort.value = (w && keep === 'discount') ? 'newest' : keep;
+  renderListings();
+}
+
+function visualFor(item) {
+  const im = safeImg(item.image);
+  if (im) return `<img src="${im}" alt="${esc(item.title)}">`;
+  const palettes = {
+    Apple: ['#0F172A', '#334155', '#38BDF8'],
+    Samsung: ['#0B1120', '#1E3A8A', '#60A5FA'],
+    Xiaomi: ['#1F2937', '#EA580C', '#FDBA74'],
+    default: ['#0F172A', '#065F46', '#34D399']
+  };
+  const [c1, c2, c3] = palettes[item.brand] || palettes.default;
+  return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g_${item.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="320" height="240" fill="url(#g_${item.id})"/>
+    <rect x="115" y="28" width="90" height="184" rx="18" fill="rgba(255,255,255,0.08)" stroke="${c3}" stroke-width="2"/>
+    <rect x="145" y="40" width="30" height="5" rx="3" fill="rgba(255,255,255,0.35)"/>
+    <text x="160" y="122" fill="#fff" font-size="14" font-weight="bold" font-family="Tahoma" text-anchor="middle">${esc(item.brand || 'CellStock')}</text>
+    <text x="160" y="144" fill="${c3}" font-size="12" font-family="Tahoma" text-anchor="middle">${esc(item.storage || item.model || '')}</text>
+  </svg>`;
+}
+
+// صفحه‌بندی فهرست اصلی؛ صفحه‌ی فروش و درخواست خرید جدا نگه داشته می‌شود
+const PAGE_SIZE = 12, pager = {};
+function paginate(list, filters, srv) {
+  const grid = document.getElementById('listingsGrid'), sig = JSON.stringify(filters);
+  if (srv && srv.local) return list.slice((srv.st.page - 1) * PAGE_SIZE, srv.st.page * PAGE_SIZE);
+  const st = srv ? srv.st : pager[state.kind === 'wanted' ? 'wanted' : 'sale'] ||= { page: 1, sig };
+  if (!srv && st.sig !== sig) { st.sig = sig; st.page = 1; }
+  const total = srv ? srv.total || 0 : list.length, pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  st.page = Math.min(st.page, pages);
+  let nav = document.getElementById('mainPager');
+  if (!nav) { nav = document.createElement('nav'); nav.id = 'mainPager'; nav.className = 'tabs'; grid.after(nav); }
+  const btn = (text, to, off) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tab-btn' + (to === st.page && !off ? ' active' : ''); b.textContent = text; b.disabled = off; b.onclick = () => { st.page = to; renderListings(); grid.scrollIntoView(); }; return b; };
+  const info = document.createElement('span'); info.textContent = `${total} نتیجه · صفحه ${st.page} از ${pages}`;
+  const nums = [...new Set([1, st.page - 1, st.page, st.page + 1, pages])].filter(i => i >= 1 && i <= pages);
+  nav.replaceChildren(...(total ? [info, ...(pages > 1 ? [btn('قبلی', st.page - 1, st.page === 1), ...nums.map(i => btn(String(i), i)), btn('بعدی', st.page + 1, st.page === pages)] : [])] : []));
+  return srv ? list : list.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE);
+}
+// فهرست اصلی در حالت واقعی: فیلتر، مرتب‌سازی و صفحه‌بندی در سرور
+let srvSeq = 0, srvTimer = 0;
+function serverPage() {
+  const val = id => document.getElementById(id).value.trim();
+  const kind = state.kind === 'wanted' ? 'wanted' : 'sale', money = kind === 'wanted' ? 'budget' : 'price';
+  const query = { kind, q: state.search.trim().slice(0, 80), type: state.cat || '', brand: val('fBrand'), storage: val('fStorage'), color: val('fColor'), model: val('fModel'), city: val('fCity'),
+    saleMode: kind === 'sale' ? val('fSale') : '', sort: { cheap: 'price_asc', expensive: 'price_desc', discount: 'discount' }[val('fSort')] || 'new',
+    [money + 'Min']: val('fMin'), [money + 'Max']: val('fMax'), ...(state.dyn || {}) };
+  const sig = JSON.stringify(query), st = pager[kind] ||= { page: 1, sig };
+  if (st.sig !== sig) { st.sig = sig; st.page = 1; }
+  const key = sig + st.page;
+  if (!state.srv || state.srv.key !== key) {
+    const seq = ++srvSeq; clearTimeout(srvTimer);
+    state.srv = { key, ids: state.srv ? state.srv.ids : [], loading: true };
+    srvTimer = setTimeout(async () => {
+      try {
+        const r = await api('/listings/list', { ...query, page: st.page, pageSize: PAGE_SIZE });
+        if (seq !== srvSeq) return;
+        const items = r.listings.map(normalizeListing).filter(Boolean);
+        for (const n of items) { const i = state.listings.findIndex(x => x.id === n.id); if (i >= 0) state.listings[i] = n; else state.listings.push(n); }
+        if (r.pages && st.page > r.pages) { st.page = r.pages; state.srv = null; }
+        else state.srv = { key, ids: items.map(x => x.id), total: r.total, pages: r.pages };
+      } catch (e) { if (seq !== srvSeq) return; state.srv = { key, ids: [], total: 0, pages: 0, error: e.message }; }
+      renderListings();
+    }, 250);
+  }
+  return { st, ...state.srv };
+}
+function renderListings() {
+  const words = norm(state.search).split(/\s+/).filter(Boolean);
+  const val = id => document.getElementById(id).value;
+  const brand = val('fBrand'), storage = val('fStorage'), color = val('fColor'), model = norm(val('fModel')), city = norm(val('fCity'));
+  const sale = val('fSale'), sort = val('fSort');
+  const wantedView = state.kind === 'wanted';
+  const isPartnerOrAdmin = can('partnerPrice');
+  const matchesCat = x => {
+    if (!state.cat) return true;
+    if (wantedView && (state.cat === 'new' || state.cat === 'used')) return x.category === 'phone' && (x.condition === state.cat || x.condition === 'any');
+    return x.type === state.cat;
+  };
+
+  dfInit();
+  const req = !DEMO && state.loaded ? serverPage() : null;
+  const srv = req && !req.loading && !req.error ? req : null;   // تا رسیدن پاسخ سرور، داده‌ی موجود نمایش داده می‌شود
+  if (req && req.error) toast(req.error);
+  const lo = Number(val('fMin') || 0), hi = Number(val('fMax') || Infinity);
+  let list = srv ? srv.ids.map(id => state.listings.find(x => x.id === id)).filter(Boolean) : state.listings.filter(x => {
+    const amount = isWanted(x) ? x.budget : finalPrice(x.priceCustomer, x.discount);
+    if (amount < lo || amount > hi) return false;
+    if (state.dynIds && !state.dynIds.has(x.id)) return false;
+    if (isWanted(x) !== wantedView) return false;
+    if (x.status !== 'published' && !canManage(x)) return false;
+    if (!matchesCat(x)) return false;
+    if (brand && x.brand !== brand) return false;
+    if (storage && x.storage !== storage) return false;
+    if (color && x.color !== color) return false;
+    if (model && !norm(x.model).includes(model)) return false;
+    if (city && !norm(x.city).includes(city)) return false;
+    if (!wantedView && sale === 'cash' && x.saleMode === 'installment') return false;
+    if (!wantedView && sale === 'installment' && x.saleMode === 'cash') return false;
+    const hay = norm([x.title, x.brand, x.model, x.storage, x.color, x.city, x.note].join(' '));
+    return words.every(w => hay.includes(w));
+  });
+
+  const priceOf = x => isWanted(x) ? x.budget : finalPrice(x.priceCustomer, x.discount);
+  if (!srv && sort === 'cheap') list.sort((a, b) => priceOf(a) - priceOf(b));
+  if (!srv && sort === 'expensive') list.sort((a, b) => priceOf(b) - priceOf(a));
+  if (!srv && sort === 'discount') list.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+
+  const grid = document.getElementById('listingsGrid');
+  if (!state.loaded) { grid.innerHTML = '<div class="panel" data-sx="2">در حال بارگذاری آگهی‌ها...</div>'; return; }
+  if (!list.length) {
+    if (!req || srv) paginate(list, [], srv);
+    grid.innerHTML = `<div class="panel" data-sx="2">${wantedView ? 'نیازمندی‌ای با این فیلتر پیدا نشد. از «ثبت» می‌توانید درخواست خرید خودتان را ثبت کنید.' : 'هیچ آگهی‌ای با این فیلتر پیدا نشد.'}</div>`;
+    return;
+  }
+
+  const typeLabel = { new: 'نو', used: 'کارکرده', accessory: 'جانبی', part: 'قطعه' };
+  list = paginate(list, [state.search, state.cat, brand, storage, color, model, city, sale, sort, lo, String(hi)], srv || (req && { st: req.st, local: true }));
+  grid.innerHTML = wantedView ? list.map(wantedCard).join('') : list.map(item => `
+    <article class="card ${item.sold ? 'is-sold' : ''}">
+      <div class="card-img" data-click="detail" data-arg="${item.id}">
+        ${visualFor(item)}
+        <div class="card-badges">
+          ${item.discount > 0 ? `<span class="badge discount">${item.discount}٪</span>` : ''}
+          <span class="badge ${item.type === 'new' ? 'new' : ''}">${typeLabel[item.type] || 'آگهی'}</span>
+          ${(item.saleMode === 'installment' || item.saleMode === 'both') ? '<span class="badge installment">قسطی</span>' : ''}
+          ${item.status === 'pending' ? '<span class="badge pending">در انتظار تایید</span>' : ''}
+          ${item.status === 'rejected' ? '<span class="badge pending">رد شد</span>' : ''}
+        </div>
+        ${item.sold ? '<div class="sold-overlay"><span class="sold-stamp">فروخته شد</span></div>' : ''}
+      </div>
+      <div class="card-body">
+        <h3 class="card-title" data-click="detail" data-arg="${item.id}">${esc(item.title)}</h3>
+        <div class="card-specs">${attrSpecs(item, 4)}
+          ${item.storage ? `<span class="spec">${esc(item.storage)}</span>` : ''}
+          ${item.battery ? `<span class="spec">باتری ${item.battery}%</span>` : ''}
+          ${item.repairs?.includes('بدون بازشدگی (پلمپ)') ? '<span class="spec" data-sx="3">پلمپ</span>' : ''}
+        </div>
+        <div class="price-stack">
+          <div class="price-row">
+            <span class="price-lbl">مشتری</span>
+            <span>
+              ${item.discount > 0 ? `<span class="price-old">${(item.priceCustomer/1).toLocaleString('en-US')}</span> ` : ''}
+              <span class="price-val">${fmt(finalPrice(item.priceCustomer, item.discount))}</span>
+            </span>
+          </div>
+          ${(isPartnerOrAdmin && item.pricePartner > 0) ? `
+          <div class="price-row">
+            <span class="price-lbl" data-sx="4">همکار</span>
+            <span class="price-val partner">${fmt(finalPrice(item.pricePartner, item.discount))}</span>
+          </div>` : ''}
+        </div>
+        <div class="card-footer">
+          <span>📍 ${esc(item.city || 'تهران')}</span>
+          <span>${esc(timeAgo(item.createdAt))}</span>
+        </div>
+        <button class="card-chat-btn" ${item.sold ? 'disabled' : ''} data-click="openListingChat" data-arg="${item.id}">
+          ${item.sold ? 'ناموجود' : '💬 چت با فروشنده'}
+        </button>
+      </div>
+    </article>
+  `).join('');
+}
+
+const statusBadge = x => x.status === 'pending' ? '<span class="badge pending">در انتظار تایید</span>' : x.status === 'rejected' ? '<span class="badge pending">رد شد</span>' : '';
+function wantedCard(item) {
+  return `
+    <article class="card wanted ${item.closed ? 'is-sold' : ''}">
+      <div class="card-img" data-click="detail" data-arg="${item.id}">
+        ${visualFor(item)}
+        <div class="card-badges"><span class="badge wanted">نیازمندی</span>${statusBadge(item)}</div>
+        ${item.closed ? '<div class="sold-overlay"><span class="sold-stamp">بسته شد</span></div>' : ''}
+      </div>
+      <div class="card-body">
+        <h3 class="card-title" data-click="detail" data-arg="${item.id}">${esc(item.title)}</h3>
+        <div class="card-specs">
+          ${[item.storage, item.color, CONDITION_LABEL[item.condition]].filter(Boolean).map(v => `<span class="spec">${esc(v)}</span>`).join('')}
+        </div>
+        <div class="price-stack"><div class="price-row"><span class="price-lbl">حداکثر بودجه</span><span class="price-val budget">${fmt(item.budget)}</span></div></div>
+        <div class="card-footer"><span>📍 ${esc(item.city || 'تهران')}</span><span>${esc(timeAgo(item.createdAt))}</span></div>
+        <button class="card-chat-btn" ${item.closed ? 'disabled' : ''} data-click="openListingChat" data-arg="${item.id}">${item.closed ? 'بسته شده' : isOwner(item) ? 'مشاهده درخواست' : '💬 دارم، پیام می‌دهم'}</button>
+      </div>
+    </article>`;
+}
+
+function ensureChatForListing(item) {
+  let c = state.chats.find(x => x.listingId === item.id);
+  if (!c) {
+    c = {
+      id: Date.now(), listingId: item.id, listingTitle: item.title,
+      seller: item.seller, unread: 0,
+      messages: [{ mine: false, text: isWanted(item) ? `سلام! درخواست «${item.title}» باز است. اگر این کالا را دارید پیام بدهید.` : `سلام! آگهی «${item.title}» فعال است. سوالی دارید همینجا بپرسید.`, time: nowTime() }],
+      listingKind: item.kind
+    };
+    state.chats.unshift(c);
+    Data.saveChats();
+  }
+  return c;
+}
+
+function openListingChat(id) {
+  if (state.role === 'guest') { toast('برای چت داخلی ابتدا وارد حساب خود شوید'); return; }
+  openDetail(id, true);
+}
+
+function openDetail(id, focusChat) {
+  const item = state.listings.find(x => x.id === id);
+  if (!item) return;
+  const isPartnerOrAdmin = can('partnerPrice');
+  state.openDetailId = item.id;
+  let chat = state.chats.find(c => c.listingId === item.id && (DEMO || c.as === 'buyer'));
+  const wanted = isWanted(item);
+  const ownNotice = !!state.user && isOwner(item) && (!DEMO || wanted);
+  if (!chat && focusChat && DEMO && !ownNotice) chat = ensureChatForListing(item);
+  if (chat) { if (chat.unread) markChatRead(chat); Data.saveChats(); updateChatBadge(); }
+
+  document.getElementById('detailTitleHead').textContent = item.title;
+  document.getElementById('detailBody').innerHTML = `
+    <div class="detail-grid">
+      <div>
+        <div class="detail-media">${visualFor(item)}</div>
+      </div>
+      <div data-sx="5">
+        <div data-sx="6">${wanted ? '<span class="badge wanted">نیازمندی</span> درخواست‌دهنده' : 'فروشنده'}: <strong>${esc(item.seller)}</strong> • 📍 ${esc(item.city || 'تهران')}</div>
+        <div class="card-specs">${attrSpecs(item)}
+          ${item.brand ? `<span class="spec">برند: ${esc(item.brand)}</span>` : ''}
+          ${item.model ? `<span class="spec">مدل: ${esc(item.model)}</span>` : ''}
+          ${wanted ? `<span class="spec">وضعیت موردنظر: ${esc(CONDITION_LABEL[item.condition] || '-')}</span>` : ''}
+          ${item.storage ? `<span class="spec">حافظه: ${esc(item.storage)}</span>` : ''}
+          ${item.ram ? `<span class="spec">رم: ${esc(item.ram)}</span>` : ''}
+          ${item.color ? `<span class="spec">رنگ: ${esc(item.color)}</span>` : ''}
+          ${item.battery ? `<span class="spec">باتری: ${item.battery}%</span>` : ''}
+          ${item.registry ? `<span class="spec">رجیستری: ${esc(item.registry)}</span>` : ''}
+        </div>
+        <p data-sx="7">${esc(item.note || '')}</p>
+        ${wanted ? `
+        <div class="price-stack" data-sx="8"><div class="price-row"><span class="price-lbl">حداکثر بودجه خریدار</span><span class="price-val budget">${fmt(item.budget)}</span></div></div>
+        ${item.closed ? '<div class="role-strip">این درخواست بسته شده است.</div>' : ''}
+        ` : `
+        <div class="price-stack" data-sx="8">
+          <div class="price-row">
+            <span class="price-lbl">قیمت مشتری</span>
+            <span class="price-val">${fmt(finalPrice(item.priceCustomer, item.discount))}</span>
+          </div>
+          ${(isPartnerOrAdmin && item.pricePartner > 0) ? `
+          <div class="price-row" data-sx="9">
+            <span class="price-lbl" data-sx="4">قیمت همکار</span>
+            <span class="price-val partner">${fmt(finalPrice(item.pricePartner, item.discount))}</span>
+          </div>` : ''}
+        </div>
+        ${(canPost() && !item.sold && !isOwner(item)) ? `<button class="btn btn-brand btn-block" data-click="buyRequest" data-arg="${item.id}">🛒 ثبت درخواست خرید</button>` : ''}
+        `}
+        ${canManage(item) ? `
+        <div data-sx="10">
+          <button class="btn btn-danger btn-sm btn-block" data-click="${wanted ? 'toggleClosed' : 'toggleSold'}" data-arg="${item.id}">${wanted ? (item.closed ? 'بازکردن درخواست' : 'بستن درخواست') : (item.sold ? 'موجود کردن' : 'ثبت فروخته شد')}</button>
+          <button class="btn btn-dark btn-sm btn-block" data-click="edit" data-arg="${item.id}">✏️ ویرایش</button>
+          ${wanted ? `<button class="btn btn-outline btn-sm btn-block" data-click="removeOwn" data-arg="${item.id}">حذف</button>` : ''}
+        </div>` : ''}
+      </div>
+    </div>
+
+    <div class="inline-chat-box" id="inlineChatSection">
+      <div class="chat-pane-head">
+        <strong>💬 چت داخلی این آگهی (شماره تماس محفوظ است)</strong>
+        <span data-sx="11">● آنلاین</span>
+      </div>
+      ${item.storeListing || item.store ? '<div class="chat-note">این آگهی فروشگاهی است: همکاران فعلی فروشگاه این گفت‌وگو را می‌بینند و مدیر سایت برای نظارت به آن دسترسی دارد.</div>' : ''}
+      <div class="chat-msgs" id="inlineChatMsgs" data-sx="12">
+        ${renderBubbles(chat ? chat.messages : [])}
+      </div>
+      ${state.role === 'guest'
+        ? `<div data-sx="13">برای ارسال پیام ابتدا وارد حساب خود شوید.</div>`
+        : ownNotice ? `<div data-sx="13">${wanted ? 'این درخواست متعلق به شماست؛ پیام فروشندگان را در بخش «چت» ببینید.' : 'این آگهی متعلق به شماست؛ پیام خریداران را در بخش «چت» ببینید.'}</div>`
+        : (wanted && item.closed && !chat) ? '<div data-sx="13">این درخواست بسته شده و گفت‌وگوی جدید ممکن نیست.</div>'
+        : `
+        <div class="quick-replies">
+          ${(wanted ? [['سلام، این کالا را دارم.', 'دارم'], ['رنگ و ظرفیت دقیق را می‌خواهید؟', 'مشخصات؟'], ['بودجه قابل مذاکره است؟', 'بودجه؟']]
+            : [['سلام، موجوده؟', 'موجوده؟'], ['قیمت همکاری آخرش چنده؟', 'قیمت آخر همکار؟'], ['مهلت تست داره؟', 'مهلت تست؟'], ['شرایط قسطی چطوره؟', 'شرایط قسطی؟']])
+            .map(([t, l]) => `<button type="button" class="qr-btn" data-click="quick" data-arg="${item.id}" data-text="${t}">${l}</button>`).join('')}
+        </div>
+        <form class="chat-compose" data-submit="inline" data-arg="${item.id}">
+          <input type="text" id="inlineInput" placeholder="${wanted ? 'پیام خود را به خریدار بنویسید...' : 'پیام خود را به فروشنده بنویسید...'}" required>
+          <button type="submit" class="btn btn-brand btn-sm">ارسال</button>
+        </form>`}
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('open'); document.body.classList.add('modal-open');
+  const box = document.getElementById('inlineChatMsgs');
+  if (box) box.scrollTop = box.scrollHeight;
+  if (focusChat) setTimeout(() => { document.getElementById('inlineChatSection')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('inlineInput')?.focus(); }, 180);
+}
+
+async function sendInlineMsg(listingId, text) {
+  const clean = (text || '').trim(); if (!clean) return;
+  if (!DEMO) {
+    try { const d = await api('/chats/send', { listingId, text: clean }); upsertChat(d.chat); refreshInline(d.chat); updateChatBadge(); }
+    catch (e) { toast(e.message); }
+    return;
+  }
+  const item = state.listings.find(x => x.id === listingId); if (!item) return;
+  const chat = ensureChatForListing(item);
+  chat.messages.push({ mine: true, text: clean, time: nowTime() });
+  Data.saveChats(); refreshInline(chat); autoReply(chat);
+}
+async function markChatRead(chat) {
+  chat.unread = 0;
+  if (!DEMO) { try { await api('/chats/read', { chatId: chat.id }); } catch (e) {} }
+}
+function refreshInline(chat) {
+  const b = document.getElementById('inlineChatMsgs');
+  if (b) { b.innerHTML = renderBubbles(chat.messages); b.scrollTop = b.scrollHeight; }
+}
+function autoReply(chat) {
+  if (!DEMO) return;      // پاسخ خودکار فقط در پیش‌نمایش وجود دارد؛ در حالت واقعی پاسخ از فروشنده‌ی واقعی می‌آید
+  setTimeout(() => {
+    chat.messages.push({ mine: false, text: 'ممنون از پیام شما، همین الان بررسی می‌کنم و اطلاع میدم.', time: nowTime() });
+    const inboxOpen = document.getElementById('view-chat').classList.contains('active');
+    const modalOpen = document.getElementById('detailModal').classList.contains('open');
+    if (!inboxOpen && !modalOpen) chat.unread = (chat.unread || 0) + 1;
+    Data.saveChats(); updateChatBadge(); refreshInline(chat);
+    if (inboxOpen) renderChatInbox();
+  }, 700);
+}
+
+function buyRequest(id) {
+  const it = state.listings.find(x => x.id === id); if (!it) return;
+  const partner = can('partnerPrice') && it.pricePartner > 0;
+  const price = finalPrice(partner ? it.pricePartner : it.priceCustomer, it.discount);
+  sendInlineMsg(id, 'سلام، قصد خرید «' + it.title + '» با قیمت ' + fmt(price) + ' را دارم. لطفاً هماهنگ کنید.');
+  toast('درخواست خرید برای فروشنده ارسال شد');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.classList.remove('modal-open'); }
+async function toggleSold(id) {
+  const x = state.listings.find(i => i.id === id); if (!x || !canManage(x)) { toast('دسترسی ندارید'); return; }
+  if (DEMO) x.sold = !x.sold;
+  else { try { const d = await api('/listings/toggle-sold', { id }); upsertListing(d.listing); } catch (e) { onActionError(e); return; } }
+  Data.saveListings();
+  closeModal('detailModal'); renderListings();
+  toast(state.listings.find(i => i.id === id).sold ? 'مهر فروخته شد ثبت شد' : 'آگهی موجود شد');
+}
+async function toggleClosed(id) {
+  const x = state.listings.find(i => i.id === id); if (!x || !isWanted(x) || !canManage(x)) { toast('دسترسی ندارید'); return; }
+  if (DEMO) x.closed = !x.closed;
+  else { try { upsertListing((await api('/listings/close', { id, closed: !x.closed })).listing); } catch (e) { onActionError(e); return; } }
+  Data.saveListings(); closeModal('detailModal'); renderListings();
+  toast(state.listings.find(i => i.id === id).closed ? 'درخواست بسته شد' : 'درخواست دوباره باز شد');
+}
+// حذف دو مرحله‌ای (بدون confirm مرورگر): کلیک اول برچسب دکمه را عوض می‌کند
+async function removeOwn(id, btn) {
+  const x = state.listings.find(i => i.id === id); if (!x || !canManage(x)) { toast('دسترسی ندارید'); return; }
+  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'برای حذف دوباره بزنید'; return; }
+  if (!DEMO) { try { await api('/listings/delete', { id }); } catch (e) { onActionError(e); return; } }
+  state.listings = state.listings.filter(i => i.id !== id); Data.saveListings();
+  closeModal('detailModal'); renderListings(); if (can('moderate')) renderAdmin(); toast('حذف شد');
+}
+function editListing(id) { const x = state.listings.find(i => i.id === id); if (!x || !canManage(x)) { toast('دسترسی ندارید'); return; } state.editId = id; state.tempImg = ''; switchView('partner'); }
+
+/* FULL CHAT INBOX */
+function renderChatInbox() {
+  const el = document.getElementById('chatInbox');
+  if (state.role === 'guest') { el.innerHTML = '<div class="role-strip">برای دسترسی به چت‌ها ابتدا وارد حساب خود شوید.</div>'; return; }
+  const active = state.chats.find(c => c.id === state.activeChatId) || state.chats[0];
+  if (!active) { el.innerHTML = '<p data-sx="14">هنوز هیچ گفت‌وگویی شروع نشده است. از صفحه آگهی‌ها روی «چت با فروشنده» بزنید.</p>'; return; }
+  if (active.unread) markChatRead(active);
+  Data.saveChats(); updateChatBadge();
+
+  el.innerHTML = `
+    <div class="chat-shell">
+      <div class="chat-threads">
+        ${state.chats.map(c => {
+          const last = c.messages[c.messages.length - 1];
+          return `<div class="thread-item ${c.id === active.id ? 'active' : ''}" data-click="thread" data-arg="${c.id}">
+            <div class="thread-top"><span class="thread-title">${esc(c.seller)}</span><span data-sx="15">${esc(fmtTime(last?.time))}</span></div>
+            <div class="thread-sub">${c.listingKind === 'wanted' ? '<span class="badge wanted">نیازمندی</span> ' : ''}${esc(c.listingTitle)}</div>
+            <div class="thread-sub" data-sx="16">${esc(last?.text || '')}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="chat-pane">
+        <div class="chat-pane-head">
+          <div>
+            <strong>${esc(active.seller)}</strong>
+            <div data-sx="17">${esc(active.listingTitle)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" data-click="detail" data-arg="${active.listingId}">مشاهده آگهی</button>
+        </div>
+        <div class="chat-msgs" id="inboxMsgs">
+          ${renderBubbles(active.messages)}
+        </div>
+        <form class="chat-compose" data-submit="inbox" data-arg="${active.id}">
+          <input type="text" id="inboxInput" placeholder="پیام خود را بنویسید..." required>
+          <button type="submit" class="btn btn-brand">ارسال</button>
+        </form>
+      </div>
+    </div>
+  `;
+  const box = document.getElementById('inboxMsgs');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+async function sendInboxMsg(chatId) {
+  const inp = document.getElementById('inboxInput');
+  const txt = (inp.value || '').trim(); if (!txt) return;
+  if (!DEMO) {
+    try { const d = await api('/chats/send', { chatId, text: txt }); inp.value = ''; upsertChat(d.chat); state.activeChatId = d.chat.id; renderChatInbox(); }
+    catch (e) { toast(e.message); }
+    return;
+  }
+  const chat = state.chats.find(c => c.id === chatId); if (!chat) return;
+  chat.messages.push({ mine: true, text: txt, time: nowTime() });
+  Data.saveChats(); inp.value = ''; renderChatInbox(); autoReply(chat);
+}
+// دریافت پیام‌های جدید (polling؛ نه لحظه‌ای): هر ۸ ثانیه وقتی صفحه دیده می‌شود
+setInterval(async () => {
+  if (DEMO || !state.sessionOK || document.hidden) return;
+  try {
+    await Data.loadChats(); updateChatBadge();
+    if (document.getElementById('view-chat').classList.contains('active')) { const keep = document.getElementById('inboxInput')?.value || ''; renderChatInbox(); const i = document.getElementById('inboxInput'); if (i && keep) i.value = keep; }
+    if (document.getElementById('detailModal').classList.contains('open')) { const c = state.chats.find(x => x.listingId === state.openDetailId && x.as === 'buyer'); if (c) refreshInline(c); }
+  } catch (e) {}
+}, 8000);
+
+/* فرم نیازمندی */
+function wantedFormHTML(ed, img, kindSwitch) {
+  const opts = (list, cur, empty) => (empty ? `<option value="">${empty}</option>` : '') + [...new Set([...list, ...(cur ? [cur] : [])])].map(o => `<option ${cur === o ? 'selected' : ''}>${esc(o)}</option>`).join('');
+  const pick = (pairs, cur) => pairs.map(([v, l]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`).join('');
+  return `
+    <h2>${ed ? '✏️ ویرایش نیازمندی' : '➕ ثبت درخواست خرید'}</h2>
+    ${kindSwitch}
+    ${autoPublishes() ? '' : '<p data-sx="18">⏳ درخواست شما بعد از تایید مدیر منتشر می‌شود.</p>'}
+    <form class="form-grid" data-submit="wanted">
+      <div class="field field-full"><label>عنوان (خالی بماند خودکار ساخته می‌شود)</label><input id="w_title" maxlength="120" value="${esc(ed?.title || '')}" placeholder="مثلاً: خریدار Samsung S24 Ultra 256 سفید هستم"></div>
+      <div class="field"><label>دسته</label><select id="w_cat">${pick([['phone', 'گوشی'], ['accessory', 'لوازم جانبی'], ['part', 'قطعه']], ed?.category)}</select></div>
+      <div class="field"><label>وضعیت موردنظر</label><select id="w_cond">${pick([['any', 'نو یا کارکرده'], ['new', 'فقط نو'], ['used', 'فقط کارکرده']], ed?.condition)}</select></div>
+      <div class="field"><label>برند</label><select id="w_brand">${opts(state.options.brands, ed?.brand)}</select></div>
+      <div class="field"><label>مدل</label><input id="w_model" required maxlength="60" value="${esc(ed?.model || '')}" placeholder="مثلاً Galaxy S24 Ultra"></div>
+      <div class="field"><label>ظرفیت حافظه</label><select id="w_storage">${opts(state.options.storages, ed?.storage, 'فرقی ندارد')}</select></div>
+      <div class="field"><label>رم</label><select id="w_ram">${opts(state.options.rams, ed?.ram, 'فرقی ندارد')}</select></div>
+      <div class="field"><label>رنگ</label><select id="w_color">${opts(state.options.colors, ed?.color, 'فرقی ندارد')}</select></div>
+      <div class="field"><label>شهر</label><input id="w_city" maxlength="40" value="${esc(ed?.city || 'تهران')}"></div>
+      <div class="field"><label>حداکثر بودجه (تومان)</label><input type="number" id="w_budget" required min="1" value="${ed?.budget || ''}"></div>
+      <div class="field"><label>تصویر (اختیاری)</label><input type="file" accept="image/*" data-change="img"><div id="imgPrev">${img ? `<img src="${img}" class="img-preview">` : ''}</div></div>
+      <div class="field field-full"><label>توضیحات تکمیلی</label><textarea id="w_note" rows="3" maxlength="1000">${esc(ed?.note || '')}</textarea></div>
+      <div class="field field-full" data-sx="10">
+        <button type="submit" class="btn btn-brand btn-block">${ed ? 'ذخیره تغییرات' : 'ثبت درخواست'}</button>
+        ${ed ? '<button type="button" class="btn btn-outline" data-click="cancelEdit">انصراف</button>' : ''}
+      </div>
+    </form>`;
+}
+async function saveWanted(e) {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  if (!can('post')) { toast('برای ثبت درخواست ابتدا وارد حساب خود شوید'); return; }
+  const ed = state.editId ? state.listings.find(x => x.id === state.editId) : null;
+  if (state.editId && (!ed || !isWanted(ed) || !canManage(ed))) { toast('دسترسی ندارید'); return; }
+  const body = { kind: 'wanted', category: v('w_cat'), condition: v('w_cond'), brand: v('w_brand'), model: v('w_model').trim(), storage: v('w_storage'), ram: v('w_ram'),
+    color: v('w_color'), city: v('w_city').trim() || 'تهران', budget: Number(v('w_budget')) || 0, title: v('w_title').trim(), note: v('w_note') };
+  if (!body.model) { toast('مدل را وارد کنید'); return; }
+  if (body.budget <= 0) { toast('حداکثر بودجه را وارد کنید'); return; }
+  let status;
+  if (!DEMO) {
+    if (state.tempImg) body.image = state.tempImg;
+    try { const d = await api(ed ? '/listings/update' : '/listings/create', ed ? { ...body, id: ed.id } : body); upsertListing(d.listing); status = d.listing.status; }
+    catch (er) { onActionError(er); return; }
+  } else {
+    const auto = autoPublishes();
+    status = ed ? ((can('moderate') || auto) ? ed.status : 'pending') : (auto ? 'published' : 'pending');
+    const obj = normalizeListing({ ...(ed || { id: Date.now(), closed: false, createdAt: 'همین الان', owner: state.user.phone, seller: sellerName(), ...(state.role === 'partner' && state.user.storeName ? { store: state.user.storeName } : {}) }),
+      ...body, title: body.title || ['خریدار', body.brand, body.model, body.storage, body.color].filter(Boolean).join(' '),
+      type: body.category === 'phone' ? (body.condition === 'new' ? 'new' : 'used') : body.category, image: state.tempImg || ed?.image || '', status });
+    if (ed) state.listings[state.listings.findIndex(x => x.id === ed.id)] = obj; else state.listings.unshift(obj);
+    Data.saveListings();
+  }
+  toast(status === 'published' ? (ed ? 'درخواست ویرایش شد' : 'درخواست منتشر شد') : 'درخواست در صف تایید مدیر قرار گرفت');
+  state.editId = null; state.tempImg = ''; switchView('home'); setKind('wanted');
+}
+
+/* PARTNER PANEL */
+function renderPartnerPanel() {
+  const el = document.getElementById('partnerPanel');
+  if (!canPost()) {
+    el.innerHTML = '<h2>ثبت آگهی</h2><p data-sx="14">برای ثبت آگهی ابتدا وارد حساب خود شوید.</p><button class="btn btn-brand" data-click="auth">ورود / ثبت‌نام</button>';
+    return;
+  }
+  const ed0 = state.editId ? state.listings.find(x => x.id === state.editId) : null;
+  const ed = (ed0 && canManage(ed0)) ? ed0 : null;
+  const img = safeImg(state.tempImg || ed?.image || '');
+  const formKind = ed ? ed.kind : state.formKind;
+  const kindSwitch = ed ? '' : `<div class="kind-switch">${[['sale', 'آگهی فروش'], ['wanted', 'نیازمندی (می‌خرم)']].map(([k, l]) => `<button type="button" class="tab-btn ${formKind === k ? 'active' : ''}" data-click="formKind" data-arg="${k}">${l}</button>`).join('')}</div>`;
+  if (formKind === 'wanted') { el.innerHTML = wantedFormHTML(ed, img, kindSwitch); return; }
+  el.innerHTML = `
+    <h2>${ed ? '✏️ ویرایش آگهی' : '➕ ثبت آگهی جدید'}</h2>
+    ${kindSwitch}
+    ${autoPublishes() ? '' : '<p data-sx="18">⏳ آگهی شما بعد از تایید مدیر منتشر می‌شود.</p>'}
+    <form class="form-grid" data-submit="listing">
+      <div class="field field-full"><label>عنوان آگهی</label><input id="p_title" required value="${esc(ed ? ed.title : '')}" placeholder="مثلاً: آیفون 13 پرومکس 256 گیگ پلمپ"></div>
+      <div class="field"><label>دسته</label><select id="p_type">
+        <option value="used" ${ed?.type==='used'?'selected':''}>گوشی کارکرده</option>
+        <option value="new" ${ed?.type==='new'?'selected':''}>گوشی نو</option>
+        <option value="accessory" ${ed?.type==='accessory'?'selected':''}>لوازم جانبی</option>
+        <option value="part" ${ed?.type==='part'?'selected':''}>قطعه</option>
+      </select></div>
+      <div class="field field-full" id="catBox" data-edit="${ed ? ed.id : ''}"></div>
+      <div class="field"><label>شرایط فروش</label><select id="p_sale">
+        <option value="cash" ${ed?.saleMode==='cash'?'selected':''}>فقط نقد</option>
+        <option value="installment" ${ed?.saleMode==='installment'?'selected':''}>فقط قسطی</option>
+        <option value="both" ${ed?.saleMode==='both'?'selected':''}>نقد و قسطی</option>
+      </select></div>
+      <div class="field"><label>برند</label><select id="p_brand">${state.options.brands.map(o => `<option ${ed?.brand===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
+      <div class="field"><label>حافظه</label><select id="p_storage"><option value="">-</option>${state.options.storages.map(o => `<option ${ed?.storage===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
+      <div class="field"><label>مدل</label><input id="p_model" value="${esc(ed?.model || '')}" placeholder="مثلاً Galaxy A54"></div>
+      <div class="field"><label>رم</label><select id="p_ram"><option value="">-</option>${state.options.rams.map(o => `<option ${ed?.ram===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
+      <div class="field"><label>رنگ</label><select id="p_color"><option value="">-</option>${state.options.colors.map(o => `<option ${ed?.color===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>
+      <div class="field"><label>رجیستری</label><input id="p_registry" value="${esc(ed?.registry || '')}" placeholder="مثلاً دارد (انتقال آماده)"></div>
+      <div class="field"><label>سلامت باتری (%)</label><input type="number" id="p_battery" min="0" max="100" value="${ed?.battery ?? 90}"></div>
+      <div class="field"><label>شهر</label><input id="p_city" value="${esc(ed?.city || 'تهران')}"></div>
+      <div class="field"><label>قیمت مشتری (تومان)</label><input type="number" id="p_pc" required value="${ed?.priceCustomer || ''}"></div>
+      ${can('postPartnerPrice') ? `<div class="field"><label>قیمت همکار (تومان)</label><input type="number" id="p_pp" value="${ed?.pricePartner || ''}"></div>` : ''}
+      <div class="field"><label>درصد تخفیف</label><input type="number" id="p_disc" min="0" max="90" value="${ed?.discount || 0}"></div>
+      <div class="field"><label>تصویر آگهی (اختیاری)</label><input type="file" accept="image/*" data-change="img"><div id="imgPrev">${img ? `<img src="${img}" class="img-preview">` : ''}</div></div>
+      <div class="field field-full"><label>وضعیت فنی</label><div class="check-group">${state.options.repairs.map(o => `<label class="check-pill"><input type="checkbox" name="rep" value="${esc(o)}" ${ed?.repairs?.includes(o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></div>
+      <div class="field field-full"><label>توضیحات</label><textarea id="p_note" rows="3">${esc(ed?.note || '')}</textarea></div>
+      <div class="field field-full" data-sx="10">
+        <button type="submit" class="btn btn-brand btn-block">${ed ? 'ذخیره تغییرات' : 'انتشار آگهی'}</button>
+        ${ed ? `<button type="button" class="btn btn-outline" data-click="cancelEdit">انصراف</button>` : ''}
+      </div>
+    </form>
+  `;
+}
+function handleImg(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 800 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      let q = 0.8; state.tempImg = c.toDataURL('image/jpeg', q);
+      while (state.tempImg.length > 480000 && q > 0.35) { q -= 0.15; state.tempImg = c.toDataURL('image/jpeg', q); }   // سقف حجم تصویر در سرور ۴۰۰ کیلوبایت
+      document.getElementById('imgPrev').innerHTML = `<img src="${state.tempImg}" class="img-preview">`;
+    };
+    im.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+// ===== فیلتر پویا (اجرا در SQL سرور) =====
+let dfReady = false, dfSeq = 0;
+async function dfInit() {
+  if (DEMO || dfReady) return; dfReady = true;
+  const box = document.getElementById('dynFilter');
+  try {
+    const { categories } = await api('/catalog/tree', {});
+    const sel = catEl('select', { id: 'dfCat' }), fields = catEl('div', {});
+    sel.append(catOpt('', 'همه‌ی دسته‌ها'));
+    sel.append(...catWalk(categories).map(c => catOpt(c.id, '— '.repeat(c.depth) + c.name)));
+    const apply = async () => {
+      const seq = ++dfSeq, attrs = {};
+      fields.querySelectorAll('[data-df]').forEach(i => { if (i.type === 'checkbox' ? !i.checked : !i.value.trim()) return; if (i.dataset.op) (attrs[i.dataset.df] ||= {})[i.dataset.op] = i.value.trim(); else (attrs[i.dataset.df] ||= []).push(i.value.trim()); });
+      state.dyn = sel.value ? { categoryId: sel.value, attrs } : null; renderListings();
+    };
+    sel.addEventListener('change', async () => {
+      try {
+        const id = sel.value; fields.replaceChildren();
+        const d = id ? await api('/catalog/tree', { categoryId: id }) : { fields: [] };
+        if (id !== sel.value) return;
+        for (const f of d.fields.filter(f => f.filterable)) {
+          const wrap = catEl('div', { className: 'field' }); wrap.append(catEl('label', { textContent: f.name }));
+          const opts = f.type === 'bool' ? [{ id: '1', label: 'بله' }, { id: '0', label: 'خیر' }] : f.type === 'select' || f.type === 'multi' ? f.options : null;
+          const input = (type, value) => { const i = catEl('input', { type, value }); i.dataset.df = f.id; return i; };
+          if (!opts) for (const [op, hint] of ['number', 'range', 'price'].includes(f.type) ? [['min', 'از'], ['max', 'تا']] : [['q', 'جستجو']]) { const i = input(op === 'q' ? 'text' : 'number', ''); i.dataset.op = op; i.placeholder = hint; wrap.append(i); }
+          else for (const o of opts) { const l = catEl('label', { className: 'check-pill' }); l.append(input('checkbox', o.id), catEl('span', { textContent: o.label })); wrap.append(l); }
+          fields.append(wrap);
+        }
+        await apply();
+      } catch (e) { onActionError(e); }
+    });
+    fields.addEventListener('change', () => apply().catch(onActionError));
+    const more = catEl('button', { type: 'button', className: 'btn btn-outline btn-sm', textContent: 'جستجوی صفحه‌بندی‌شده و فیلتر قیمت' }); more.onclick = () => pgOpen().catch(onActionError);
+    box.replaceChildren(catEl('label', { textContent: 'دسته و مشخصات' }), catNav(categories, sel).nav, sel, fields, more);
+  } catch (e) { dfReady = false; }
+}
+// ===== فرم پویای مشخصات =====
+function catWalk(list, parent = null, depth = 0, seen = new Set()) {
+  return list.filter(c => (c.parent_id || null) === parent && !seen.has(c.id)).flatMap(c => { seen.add(c.id); return [{ ...c, depth }, ...catWalk(list, c.id, depth + 1, seen)]; });
+}
+// مسیر، ورود به زیرشاخه و بازگشت، بالای فهرست انتخاب
+const CAT_ICONS = [[/لوازم جانبی|قاب|شارژر|کابل/, '🔌'], [/قطعات|تعمیر|باتری|ال‌سی‌دی/, '🛠️'], [/کنسول|PlayStation|Xbox|Nintendo|بازی/i, '🎮'], [/لپ|کامپیوتر|مانیتور/, '💻'], [/ساعت|گجت/, '⌚'], [/صوتی|تصویری|هدفون|اسپیکر|تلویزیون/, '🎧'], [/تبلت/, '📱'], [/موبایل|گوشی/, '📱']];
+const catIcon = name => (CAT_ICONS.find(([re]) => re.test(name)) || [0, '📦'])[1];
+function catNav(list, sel) {
+  const nav = catEl('div', {});
+  const go = id => { sel.value = id; sel.dispatchEvent(new Event('change')); };
+  const button = (text, id) => { const b = catEl('button', { type: 'button', className: 'btn btn-outline btn-sm', textContent: text }); b.dataset.cat = id; b.addEventListener('click', () => go(id)); return b; };
+  const draw = () => {
+    const path = [];
+    for (let c = list.find(x => x.id === sel.value); c && !path.includes(c); c = list.find(x => x.id === c.parent_id)) path.unshift(c);
+    nav.replaceChildren(catEl('div', { className: 'cat-path', textContent: ['همه', ...path.map(c => c.name)].join(' › ') }),
+      ...(path.length ? [button('بازگشت', path.at(-1).parent_id || '')] : []),
+      (() => {
+        const grid = catEl('div', { className: 'cat-grid' });
+        for (const c of list.filter(c => (c.parent_id || '') === sel.value)) {
+          const b = button('', c.id); b.className = 'cat-tile';
+          const icon = catEl('span', { className: 'cat-ico', textContent: catIcon([c.name, ...path.map(p => p.name)].join(' ')) });
+          icon.setAttribute('aria-hidden', 'true'); b.append(icon, catEl('span', { textContent: c.name })); grid.append(b);
+        }
+        return grid;
+      })());
+  };
+  sel.addEventListener('change', draw); draw();
+  return { nav, draw };
+}
+const catEl = (tag, props) => Object.assign(document.createElement(tag), props);
+const catOpt = (value, label) => catEl('option', { value, textContent: label });
+function catRead() {
+  const sel = document.getElementById('catSel'); if (!sel || !sel.value) return {};
+  const attrs = {}; document.querySelectorAll('#catBox [data-f]').forEach(i => { const v = i.multiple ? [...i.selectedOptions].map(o => o.value) : i.value; if (v.length) attrs[i.dataset.f] = v; });
+  return { categoryId: sel.value, attrs };
+}
+// هر مشخصه فقط یک‌بار: فیلد دسته جای فیلد ثابت هم‌نام را می‌گیرد
+function catNames(list, id) { const out = []; for (let c = list.find(x => x.id === id); c && out.length < 9; c = list.find(x => x.id === c.parent_id)) out.push(c.name); return out.join(' '); }
+function catMerge(fields, path, list) {
+  const phone = /موبایل|تبلت/.test(path);
+  const brand = document.getElementById('p_brand');
+  if (brand && !phone !== (brand.tagName === 'INPUT')) {
+    const el = catEl(phone ? 'select' : 'input', { id: 'p_brand' });
+    if (phone) el.append(...state.options.brands.map(b => catOpt(b, b))); else el.placeholder = 'نام برند';
+    el.value = brand.value; if (!phone && state.options.brands.includes(brand.value)) el.value = '';
+    brand.replaceWith(el);
+  }
+  // مشخصات مخصوص گوشی فقط در موبایل/تبلت
+  for (const id of ['p_storage', 'p_ram', 'p_color', 'p_registry', 'p_battery', 'rep']) {
+    const el = id === 'rep' ? document.querySelector('#partnerPanel input[name=rep]') : document.getElementById(id);
+    if (!el) continue;
+    el.closest('.field').style.display = phone ? '' : 'none';
+    if (!phone) { if (id === 'rep') el.closest('.field').querySelectorAll('input').forEach(i => { i.checked = false; }); else el.value = ''; }
+    else if (id === 'p_battery' && !el.value) el.value = 90;
+  }
+  const model = document.getElementById('p_model'); if (model) model.placeholder = phone ? 'مثلاً Galaxy A54' : 'نام مدل';
+  for (const [name, id] of [['برند', 'p_brand'], ['مدل', 'p_model'], ['حافظه', 'p_storage'], ['رم', 'p_ram'], ['رنگ', 'p_color']]) {
+    const own = document.getElementById(id); if (!own) continue;
+    if (phone || id === 'p_brand' || id === 'p_model') own.closest('.field').style.display = '';
+    const f = list.find(x => x.name.trim() === name); if (!f) continue;
+    const input = [...fields.querySelectorAll('[data-f]')].find(i => i.dataset.f === String(f.id)); if (!input) continue;
+    const select = input.tagName === 'SELECT';
+    if (select && ![...input.options].some(o => o.value)) { if (!f.required) input.closest('.field').remove(); continue; }
+    if (!input.value && own.value) {
+      if (!select) input.value = own.value;
+      else { const o = [...input.options].find(o => o.textContent.toLowerCase() === own.value.toLowerCase()); if (o) o.selected = true; }
+    }
+    const sync = () => {
+      const text = select ? (input.value ? input.selectedOptions[0].textContent : '') : input.value;
+      if (own.tagName === 'SELECT' && ![...own.options].some(o => o.value === text)) own.append(catOpt(text, text || '-'));
+      own.value = text;
+    };
+    input.addEventListener('change', sync); input.addEventListener('input', sync); sync();
+    own.closest('.field').style.display = 'none';
+  }
+}
+async function catInit(box) {
+  const old = state.listings.find(x => String(x.id) === box.dataset.edit);
+  const { categories } = await api('/catalog/tree', {});
+  const sel = catEl('select', { id: 'catSel' }), fields = catEl('div', {}); let nav;
+  sel.append(catOpt('', 'دسته‌ی دقیق کالا'));
+  sel.append(...catWalk(categories).map(c => catOpt(c.id, '— '.repeat(c.depth) + c.name)));
+  let drawSeq = 0;
+  const draw = async () => {
+    const seq = ++drawSeq; fields.replaceChildren(); if (!sel.value) { catMerge(fields, 'موبایل', []); return; }
+    const d = await api('/catalog/tree', { categoryId: sel.value });
+    if (seq !== drawSeq) return;   // پاسخ قدیمی، فیلدها را دوباره اضافه نکند
+    for (const f of d.fields) {
+      const wrap = catEl('div', { className: 'field' }); wrap.append(catEl('label', { textContent: f.name + (f.required ? ' *' : '') }));
+      const choice = f.type === 'select' || f.type === 'multi' || f.type === 'bool';
+      const input = catEl(choice ? 'select' : f.type === 'textarea' ? 'textarea' : 'input', {}); input.dataset.f = f.id; if (f.type === 'number' || f.type === 'price') { input.type = 'number'; input.step = 'any'; } if (f.type === 'range') input.placeholder = 'از..تا (مثال 10..20)'; if (f.unit) input.title = f.unit; input.multiple = f.type === 'multi';
+      if (choice) input.append(...(input.multiple ? [] : [catOpt('', '-')]), ...(f.type === 'bool' ? [catOpt('1', 'بله'), catOpt('0', 'خیر')] : f.options.filter(o => o.active).map(o => catOpt(o.id, o.label))));
+      const had = old && (old.attrs || []).find(a => a.field_id === f.id);
+      if (had && input.multiple) { const ids = had.value.split(','), names = had.label.split('، '); ids.forEach((v, n) => { let o = [...input.options].find(x => x.value === v); if (!o) input.append(o = catOpt(v, names[n] || v)); o.selected = true; }); }
+      else if (had) { if (choice && ![...input.options].some(o => o.value === had.value)) input.append(catOpt(had.value, had.label)); input.value = had.value; }
+      if (!old && f.default_value != null) input.value = f.default_value;
+      wrap.append(input);
+      if ((f.type === 'select' || f.type === 'multi') && can('postPartnerPrice')) {
+        const add = catEl('button', { type: 'button', className: 'btn btn-outline', textContent: '+ گزینه‌ی جدید' });
+        add.addEventListener('click', async () => {
+          const label = prompt('گزینه‌ی جدید برای ' + f.name); if (!label) return;
+          try { const { option } = await api('/catalog/option-add', { fieldId: f.id, label }); if (![...input.options].some(o => o.value === option.id)) input.append(catOpt(option.id, option.label)); if (input.multiple) [...input.options].find(o => o.value === option.id).selected = true; else input.value = option.id; }
+          catch (er) { onActionError(er); }
+        });
+        wrap.append(add);
+      }
+      fields.append(wrap);
+    }
+    catMerge(fields, sel.selectedOptions[0] ? catNames(categories, sel.value) : '', d.fields);
+  };
+  sel.addEventListener('change', () => draw().catch(onActionError));
+  box.replaceChildren(catEl('label', { textContent: 'مشخصات کالا' }), (nav = catNav(categories, sel)).nav, sel, fields);
+  if (old && old.categoryId) { sel.value = old.categoryId; nav.draw(); await draw(); }
+}
+new MutationObserver(() => {
+  const box = document.getElementById('catBox');
+  if (!DEMO && box && !box.dataset.ready) { box.dataset.ready = '1'; catInit(box).catch(() => {}); }
+}).observe(document.body, { childList: true, subtree: true });
+
+async function saveListing(e) {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  if (!can('post')) { toast('برای ثبت آگهی ابتدا وارد حساب خود شوید'); return; }
+  const ed = state.editId ? state.listings.find(x => x.id === state.editId) : null;
+  if (state.editId && (!ed || !canManage(ed))) { toast('دسترسی ندارید'); return; }
+  const auto = autoPublishes();
+  const priceCustomer = Number(v('p_pc')) || 0;
+  if (priceCustomer <= 0) { toast('قیمت مشتری را وارد کنید'); return; }
+  if (!DEMO) {   // حالت واقعی: فقط داده‌ی فرم؛ مالک/فروشنده/وضعیت را سرور تعیین می‌کند
+    const body = {
+      title: v('p_title').trim(), type: v('p_type'), saleMode: v('p_sale'), brand: v('p_brand'), model: v('p_model').trim() || v('p_brand'),
+      storage: v('p_storage'), ram: v('p_ram'), color: v('p_color'), registry: v('p_registry').trim(), battery: Number(v('p_battery')) || 0,
+      city: v('p_city').trim() || 'تهران', priceCustomer, discount: Math.min(90, Math.max(0, Number(v('p_disc')) || 0)), note: v('p_note'),
+      repairs: [...document.querySelectorAll('#partnerPanel input[name=rep]:checked')].map(i => i.value)
+    };
+    if (can('postPartnerPrice') && document.getElementById('p_pp')) body.pricePartner = Number(v('p_pp')) || 0;
+    Object.assign(body, catRead());
+    if (state.tempImg) body.image = state.tempImg;
+    try {
+      const d = await api(ed ? '/listings/update' : '/listings/create', ed ? { ...body, id: ed.id } : body);
+      upsertListing(d.listing);
+      toast(ed ? 'آگهی ویرایش شد' : (d.listing.status === 'published' ? 'آگهی منتشر شد' : 'آگهی در صف تایید مدیر قرار گرفت'));
+      state.editId = null; state.tempImg = ''; switchView('home'); setKind('sale');
+    } catch (er) { onActionError(er); }
+    return;
+  }
+  const obj = {
+    ...(ed || {}),
+    id: ed ? ed.id : Date.now(),
+    title: v('p_title').trim(), type: v('p_type'), saleMode: v('p_sale'),
+    brand: v('p_brand'), model: v('p_model').trim() || v('p_brand'),
+    storage: v('p_storage'), ram: v('p_ram'), color: v('p_color'), registry: v('p_registry').trim(),
+    battery: Number(v('p_battery')) || 0, city: v('p_city').trim() || 'تهران',
+    priceCustomer, pricePartner: (can('postPartnerPrice') && document.getElementById('p_pp')) ? (Number(v('p_pp')) || 0) : (ed?.pricePartner || 0),
+    discount: Math.min(90, Math.max(0, Number(v('p_disc')) || 0)),
+    note: v('p_note'),
+    repairs: [...document.querySelectorAll('#partnerPanel input[name=rep]:checked')].map(i => i.value),
+    image: state.tempImg || ed?.image || '',
+    sold: ed ? !!ed.sold : false,
+    status: ed ? ((can('moderate') || auto) ? ed.status : 'pending') : (auto ? 'published' : 'pending'),
+    kind: 'sale',
+    owner: ed ? ed.owner : state.user.phone,
+    ...(!ed && state.role === 'partner' && state.user.storeName ? { store: state.user.storeName } : {}),
+    seller: ed ? ed.seller : sellerName(),
+    createdAt: ed ? ed.createdAt : 'همین الان'
+  };
+  if (ed) {
+    state.listings[state.listings.findIndex(x => x.id === ed.id)] = obj;
+    toast('آگهی ویرایش شد');
+  } else {
+    state.listings.unshift(obj);
+    toast(auto ? 'آگهی منتشر شد' : 'آگهی در صف تایید مدیر قرار گرفت');
+  }
+  state.editId = null; state.tempImg = '';
+  Data.saveListings(); switchView('home'); setKind('sale');
+}
+
+/* ADMIN */
+const ROLE_NAMES = { customer: 'کاربر', partner: 'همکار', admin: 'مدیر' };
+async function loadUsers() {
+  if (DEMO) return state.users;
+  try { return (await api('/admin/users', {})).users; } catch (e) { toast(e.message); return []; }
+}
+const attrSpecs = (x, max) => (x.categoryName ? `<span class="spec">دسته: ${esc(x.categoryName)}</span>` : '') + (x.attrs || []).filter(a => a.label).slice(0, max).map(a => `<span class="spec">${esc(a.name)}: ${esc(a.label)}</span>`).join('');
+const FTYPES = { textarea: 'متن بلند', range: 'بازه عددی', price: 'قیمت', text: 'متن', number: 'عدد', select: 'انتخابی', multi: 'چندانتخابی', bool: 'بله/خیر' };
+async function catalogAdminHTML() {
+  if (DEMO) return '<p>مدیریت کاتالوگ فقط با سرور واقعی کار می‌کند.</p>';
+  const { categories } = await api('/catalog/tree', { all: true });
+  const id = state.catId, cat = categories.find(c => c.id === id);
+  const btn = (act, arg, t) => `<button type="button" class="btn btn-outline btn-sm" data-click="${act}" data-arg="${esc(arg)}">${t}</button>`;
+  const row = (a, b) => `<div class="admin-row"><div>${a}</div><div>${b}</div></div>`;
+  const pending = (await api('/admin/catalog/pending', {})).options;
+  let h = pending.map(o => row('پیشنهاد همکار: ' + esc(o.label), btn('optApprove', o.id, 'تایید و عمومی') + btn('optOff', o.id, 'غیرفعال'))).join('');
+  h += catWalk(categories).map(c => row('— '.repeat(c.depth) + esc(c.name) + (c.active ? '' : ' (غیرفعال)'), btn('catOpen', c.id, 'مشخصات') + btn('catRename', c.id, 'ویرایش') + btn('catToggle', `${c.id}|${c.active ? 0 : 1}`, c.active ? 'غیرفعال' : 'فعال'))).join('');
+  h = row('دسته‌ها', btn('catAdd', '', 'دسته‌ی اصلی جدید')) + h;
+  if (!cat) return h;
+  const { fields } = await api('/catalog/tree', { categoryId: id, all: true });
+  let f = row('<strong>' + esc(cat.name) + '</strong>', btn('catOpen', '', 'بازگشت') + btn('catAdd', id, 'زیرشاخه‌ی جدید'));
+  f += fields.map(x => row(`<strong>${esc(x.name)}</strong> ${FTYPES[x.type]}${x.active ? '' : ' (غیرفعال)'}`,
+    btn('fRename', x.id, 'نام') + btn('fRules', x.id, 'تنظیمات') + btn('fRequired', x.id + '|' + (x.required ? 0 : 1), x.required ? 'اجباری ✓' : 'اختیاری') + btn('fFilter', x.id + '|' + (x.filterable ? 0 : 1), x.filterable ? 'فیلتر ✓' : 'بدون فیلتر') + btn('fActive', x.id + '|' + (x.active ? 0 : 1), x.active ? 'غیرفعال' : 'فعال') + (x.type === 'select' || x.type === 'multi' ? btn('optAdd', x.id, '+ گزینه') : ''))
+    + x.options.map(o => row('— ' + esc(o.label) + (o.active ? '' : ' (غیرفعال)'), btn('optRename', o.id, 'ویرایش') + btn(o.active ? 'optOff' : 'optOn', o.id, o.active ? 'غیرفعال' : 'فعال'))).join('')).join('');
+  return f + `<form class="admin-row" data-submit="field"><input name="fname" placeholder="نام فیلد جدید" required maxlength="60"><select name="ftype">${Object.entries(FTYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="btn btn-brand btn-sm" type="submit">افزودن فیلد</button></form>`;
+}
+async function catSave(path, body) { try { await api(path, body); } catch (e) { toast(e.message); } renderAdmin(); }
+const askName = fn => { const v = (window.prompt('نام') || '').trim(); if (v) fn(v); };
+// پیشنهادهای دسته/فیلد/گزینه
+const SUG_STATUS = { pending: 'در انتظار بررسی', approved: 'تأیید شده', rejected: 'رد شده' };
+const SUG_KIND = { category: 'دسته / زیرشاخه', field: 'فیلد مشخصات', option: 'گزینه' };
+const SUG_TYPE = { text: 'متن', number: 'عدد', select: 'انتخابی', multi: 'چندانتخابی', bool: 'بله و خیر' };
+const sugFilter = { status: '', kind: '' };
+let sugCats = [];
+const sugOpts = m => Object.entries(m).map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+const sugPath = id => { const out = []; for (let c = sugCats.find(x => x.id === id), n = 0; c && n < 50; c = sugCats.find(x => x.id === c.parent_id), n++) out.unshift(c.name); return out.join(' › '); };
+const sugDate = t => t ? new Date(Number(t)).toLocaleDateString('fa-IR') : '';
+function sugRow(x, admin) {
+  const where = x.kind === 'option' ? '' : (sugPath(x.target_id) || 'دسته‌ی اصلی');
+  return `<div class="admin-row"><div><strong>${esc(x.name)}</strong><div>${SUG_KIND[x.kind]}${where ? ' · ' + esc(where) : ''}${x.field_type ? ' · ' + SUG_TYPE[x.field_type] : ''}</div><div>${SUG_STATUS[x.status]} · ثبت: ${sugDate(x.created_at)}${x.decided_at ? ' · بررسی: ' + sugDate(x.decided_at) : ''}${admin ? ' · <span dir="ltr">' + esc(x.phone) + '</span>' : ''}</div>${x.reason ? '<div>دلیل رد: ' + esc(x.reason) + '</div>' : ''}</div>${admin && x.status === 'pending' ? `<div><input id="why-${esc(x.id)}" maxlength="300" placeholder="دلیل رد"><button type="button" class="tab-btn" data-click="sugYes" data-arg="${esc(x.id)}">تأیید</button><button type="button" class="tab-btn" data-click="sugNo" data-arg="${esc(x.id)}">رد</button></div>` : ''}</div>`;
+}
+async function sugAdminHTML() {
+  if (DEMO) return '<p>فقط با سرور واقعی کار می‌کند.</p>';
+  sugCats = (await api('/catalog/tree', { all: true })).categories;
+  const list = (await api('/admin/suggestions/list', {})).suggestions.filter(x => (!sugFilter.status || x.status === sugFilter.status) && (!sugFilter.kind || x.kind === sugFilter.kind));
+  const bar = (key, m) => `<div class="tabs">${Object.entries({ '': 'همه', ...m }).map(([v, t]) => `<button type="button" class="tab-btn ${sugFilter[key] === v ? 'active' : ''}" data-click="sugFilter" data-arg="${key}|${v}">${t}</button>`).join('')}</div>`;
+  return bar('status', SUG_STATUS) + bar('kind', SUG_KIND) + (list.map(x => sugRow(x, true)).join('') || '<p>پیشنهادی نیست.</p>');
+}
+async function sugDecide(id, approve) {
+  const reason = document.getElementById('why-' + id).value.trim();
+  if (!approve && !reason) return toast('دلیل رد را بنویسید');
+  try { await api('/admin/suggestions/decide', { id, approve, reason }); } catch (e) { toast(e.message); }
+  renderAdmin();
+}
+async function sugOpen() {
+  if (DEMO) return toast('فقط با سرور واقعی کار می‌کند');
+  closeModal('accountModal');
+  let d = document.getElementById('sugDialog');
+  if (!d) { d = document.createElement('dialog'); d.id = 'sugDialog'; document.body.appendChild(d); }
+  sugCats = (await api('/catalog/tree', {})).categories;
+  const cats = Object.fromEntries(sugCats.map(c => [c.id, sugPath(c.id)]));
+  d.innerHTML = `<h3>پیشنهادهای من</h3><div class="field"><label>نوع پیشنهاد</label><select id="sugKind">${sugOpts(SUG_KIND)}</select></div>
+    <div class="field"><label>دسته‌ی هدف</label><select id="sugCat"><option value="">دسته‌ی اصلی (بدون والد)</option>${sugOpts(cats)}</select></div>
+    <div class="field" id="sugFieldBox"><label>فیلد هدف</label><select id="sugField"></select></div>
+    <div class="field" id="sugTypeBox"><label>نوع فیلد</label><select id="sugType">${sugOpts(SUG_TYPE)}</select></div>
+    <div class="field"><label>نام پیشنهادی</label><input id="sugName" maxlength="60"></div>
+    <p id="sugMsg" role="status"></p><button type="button" class="tab-btn" id="sugSend">ارسال</button> <button type="button" class="tab-btn" id="sugClose">بستن</button><div id="sugList"></div>`;
+  const $ = id => d.querySelector('#' + id);
+  let mine = [];
+  const load = async () => { mine = (await api('/suggestions/mine', {})).suggestions; $('sugList').innerHTML = mine.map(x => sugRow(x)).join('') || '<p>هنوز پیشنهادی ندارید.</p>'; };
+  const sync = async () => {
+    const kind = $('sugKind').value;
+    $('sugFieldBox').hidden = kind !== 'option'; $('sugTypeBox').hidden = kind !== 'field';
+    if (kind !== 'option') return;
+    const fields = $('sugCat').value ? (await api('/catalog/tree', { categoryId: $('sugCat').value })).fields : [];
+    $('sugField').innerHTML = sugOpts(Object.fromEntries(fields.filter(f => f.type === 'select' || f.type === 'multi').map(f => [f.id, f.name])));
+  };
+  $('sugKind').onchange = $('sugCat').onchange = () => sync().catch(e => { $('sugMsg').textContent = e.message; });
+  $('sugClose').onclick = () => d.close();
+  $('sugSend').onclick = async () => {
+    const kind = $('sugKind').value, name = $('sugName').value.trim(), targetId = kind === 'option' ? $('sugField').value : $('sugCat').value;
+    if (!name || (kind !== 'category' && !targetId)) { $('sugMsg').textContent = 'نام و هدف را کامل کنید'; return; }
+    if (mine.some(x => x.status === 'pending' && x.kind === kind && x.target_id === targetId && x.name.toLowerCase() === name.toLowerCase())) { $('sugMsg').textContent = 'این پیشنهاد قبلاً ثبت شده است'; return; }
+    $('sugSend').disabled = true;
+    try { await api('/suggestions/create', { kind, targetId, name, fieldType: $('sugType').value }); $('sugName').value = ''; $('sugMsg').textContent = 'ثبت شد'; await load(); }
+    catch (e) { $('sugMsg').textContent = e.message; }
+    $('sugSend').disabled = false;
+  };
+  await sync(); await load(); d.showModal();
+}
+// تنظیمات فیلد: نوع، پیش‌فرض، محدوده، واحد، ترتیب و نمایش
+async function fieldRules(id) {
+  const f = (await api('/catalog/tree', { categoryId: state.catId, all: true })).fields.find(x => x.id === id);
+  const d = document.createElement('dialog'); document.body.appendChild(d);
+  const inp = (key, label, v) => `<div class="field"><label>${label}</label><input data-k="${key}" value="${esc(v ?? '')}"></div>`;
+  const chk = (key, label, on) => `<label class="check-pill"><input type="checkbox" data-k="${key}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
+  d.innerHTML = `<h3>${esc(f.name)}</h3><div class="field"><label>نوع</label><select data-k="type">${Object.entries(FTYPES).map(([v, t]) => `<option value="${v}" ${v === f.type ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`
+    + (f.type === 'select' || f.type === 'multi' ? `<div class="field"><label>پیش‌فرض</label><select data-k="defaultValue"><option value="">-</option>${f.options.filter(o => o.active && !o.store_id).map(o => `<option value="${esc(o.id)}" ${o.id === f.default_value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></div>` : inp('defaultValue', 'پیش‌فرض', f.default_value)) + inp('min', 'حداقل (عدد یا طول متن)', f.min_value) + inp('max', 'حداکثر', f.max_value) + inp('unit', 'واحد', f.unit) + inp('sort', 'ترتیب', f.sort)
+    + chk('showInForm', 'در فرم ثبت', f.show_in_form) + chk('showInDetail', 'در مشخصات آگهی', f.show_in_detail)
+    + '<p role="status"></p><button type="button" class="tab-btn">ذخیره</button> <button type="button" class="tab-btn">بستن</button>';
+  const [save, close] = d.querySelectorAll('button');
+  d.onclose = () => { d.remove(); renderAdmin(); };
+  close.onclick = () => d.close();
+  save.onclick = async () => {
+    const body = { id };
+    d.querySelectorAll('[data-k]').forEach(i => { body[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value.trim(); });
+    body.sort = Number.parseInt(body.sort, 10);
+    try { await api('/admin/catalog/field', body); d.close(); } catch (e) { d.querySelector('[role=status]').textContent = e.message; }
+  };
+  d.showModal();
+}
+// جستجوی سمت سرور با صفحه‌بندی؛ فیلترها هنگام تغییر صفحه حفظ می‌شوند
+async function pgOpen() {
+  let d = document.getElementById('pgDialog'); if (d) return d.showModal();
+  d = document.createElement('dialog'); d.id = 'pgDialog'; document.body.appendChild(d);
+  const { categories } = await api('/catalog/tree', {});
+  const num = (id, t) => `<div class="field"><label>${t}</label><input id="${id}" type="number" min="0" step="1"></div>`;
+  d.innerHTML = `<div class="field"><label>نوع</label><select id="pgKind"><option value="sale">آگهی فروش</option><option value="wanted">درخواست خرید</option></select></div>
+    <div class="field"><label>دسته</label><select id="pgCat"><option value="">همه</option>${categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
+    <div id="pgFields"></div><div id="pgMinLabel">${num('pgMin', 'حداقل قیمت فروش')}</div><div id="pgMaxLabel">${num('pgMax', 'حداکثر قیمت فروش')}</div>
+    <div class="field"><label>ترتیب</label><select id="pgSort"><option value="new">جدیدترین</option><option value="price_asc">ارزان‌ترین</option><option value="price_desc">گران‌ترین</option></select></div>
+    <button type="button" class="tab-btn" id="pgGo">جستجو</button> <button type="button" class="tab-btn" id="pgClose">بستن</button><p id="pgInfo" role="status"></p><div id="pgList"></div><div id="pgNav" class="tabs"></div>`;
+  const $ = id => d.querySelector('#' + id);
+  let query = {}, seq = 0;
+  const go = async page => {
+    const n = ++seq; $('pgInfo').textContent = 'در حال دریافت...';
+    try {
+      const r = await api('/listings/list', { ...query, page, pageSize: 10 });
+      if (n !== seq) return;
+      $('pgInfo').textContent = r.total ? `${r.total} نتیجه · صفحه ${page} از ${r.pages}` : 'نتیجه‌ای پیدا نشد';
+      $('pgList').replaceChildren(...r.listings.map(x => {
+        const item = normalizeListing(x), b = catEl('button', { type: 'button', className: 'admin-row', textContent: `${x.title} · ${Number(x.priceCustomer).toLocaleString('fa-IR')} تومان` });
+        b.onclick = () => { upsertListing(item); d.close(); openDetail(item.id); };
+        return b;
+      }));
+      const nums = [...new Set([1, page - 1, page, page + 1, r.pages])].filter(i => i >= 1 && i <= r.pages);
+      const btn = (t, to, off) => { const b = catEl('button', { type: 'button', className: 'tab-btn' + (to === page && !off ? ' active' : ''), textContent: t, disabled: off }); b.onclick = () => go(to); return b; };
+      $('pgNav').replaceChildren(...(r.pages > 1 ? [btn('قبلی', page - 1, page === 1), ...nums.map(i => btn(String(i), i)), btn('بعدی', page + 1, page === r.pages)] : []));
+    } catch (e) { if (n === seq) { $('pgInfo').textContent = e.message; $('pgList').replaceChildren(); $('pgNav').replaceChildren(); } }
+  };
+  $('pgKind').onchange = () => { const t = $('pgKind').value === 'sale' ? 'قیمت فروش' : 'بودجه خرید'; $('pgMinLabel').querySelector('label').textContent = 'حداقل ' + t; $('pgMaxLabel').querySelector('label').textContent = 'حداکثر ' + t; $('pgMin').value = $('pgMax').value = ''; };
+  $('pgCat').onchange = async () => {
+    const id = $('pgCat').value; $('pgFields').replaceChildren();
+    const fields = id ? (await api('/catalog/tree', { categoryId: id })).fields.filter(f => f.filterable) : [];
+    if (id !== $('pgCat').value) return;
+    $('pgFields').replaceChildren(...fields.map(f => {
+      const wrap = catEl('div', { className: 'field' }); wrap.append(catEl('label', { textContent: f.name }));
+      const add = (type, value, op) => { const i = catEl('input', { type, value }); i.dataset.id = f.id; if (op) { i.dataset.op = op; i.placeholder = op === 'min' ? 'از' : op === 'max' ? 'تا' : 'جستجو'; } return i; };
+      const opts = f.type === 'bool' ? [{ id: '1', label: 'بله' }, { id: '0', label: 'خیر' }] : f.type === 'select' || f.type === 'multi' ? f.options : null;
+      if (opts) for (const o of opts) { const l = catEl('label', { className: 'check-pill' }); l.append(add('checkbox', o.id), catEl('span', { textContent: o.label })); wrap.append(l); }
+      else if (['number', 'range', 'price'].includes(f.type)) wrap.append(add('number', '', 'min'), add('number', '', 'max'));
+      else wrap.append(add('text', '', 'q'));
+      return wrap;
+    }));
+  };
+  $('pgGo').onclick = () => {
+    const kind = $('pgKind').value, prefix = kind === 'sale' ? 'price' : 'budget', attrs = {};
+    $('pgFields').querySelectorAll('input').forEach(i => { if (i.type === 'checkbox' ? !i.checked : !i.value.trim()) return; if (i.dataset.op) (attrs[i.dataset.id] ||= {})[i.dataset.op] = i.value.trim(); else (attrs[i.dataset.id] ||= []).push(i.value); });
+    query = { kind, sort: $('pgSort').value, [prefix + 'Min']: $('pgMin').value, [prefix + 'Max']: $('pgMax').value };
+    if ($('pgCat').value) Object.assign(query, { categoryId: $('pgCat').value, attrs });
+    go(1);
+  };
+  $('pgClose').onclick = () => d.close();
+  query = { kind: 'sale' };
+  d.showModal(); go(1);
+}
+async function renderAdmin() {
+  const el = document.getElementById('adminPanel');
+  if (!can('moderate')) { el.innerHTML = '<div class="role-strip admin">این بخش فقط برای مدیر در دسترس است.</div>'; return; }
+  const pend = state.listings.filter(x => x.status === 'pending');
+  const pub = state.listings.filter(x => x.status === 'published' && !isWanted(x));
+  const wantedAll = state.listings.filter(isWanted);
+  const priceText = x => isWanted(x) ? 'بودجه: ' + fmt(x.budget) : fmt(x.priceCustomer);
+  const kindBadge = x => isWanted(x) ? '<span class="badge wanted">نیازمندی</span> ' : '';
+  if (!DEMO && state.adminTab !== 'pending') { try { await Data.loadStores(); } catch (e) {} }
+  const users = await loadUsers();
+  const reqs = users ? users.filter(u => u.partnerRequest && u.role === 'customer').length : 0;
+  const userRow = u => `<div class="admin-row"><div><strong dir="ltr">${esc(u.phone)}</strong> <span class="badge" data-sx="19">${ROLE_NAMES[u.role] || esc(u.role)}</span>${u.storeName ? ` <span data-sx="17">${esc(u.storeName)}</span>` : ''}${u.status === 'blocked' ? ' <span class="badge suspended">مسدود</span>' : ''}${(u.partnerRequest && u.role === 'customer') ? ' <span class="badge pending">درخواست همکاری</span>' : ''}</div><div data-sx="20">${u.role === 'customer' ? `${(!DEMO && state.partners.length) ? `<select class="st-sel" data-sx="21"><option value="">بدون فروشگاه</option>${state.partners.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>` : ''}<button class="btn btn-brand btn-sm" data-p="${esc(u.phone)}" data-click="makePartner">تایید همکار</button>` : ''}${u.role === 'partner' ? `<button class="btn btn-outline btn-sm" data-p="${esc(u.phone)}" data-click="makeCustomer">تبدیل به کاربر</button>` : ''}${u.role !== 'admin' ? `<button class="btn ${u.status === 'blocked' ? 'btn-outline' : 'btn-danger'} btn-sm" data-p="${esc(u.phone)}" data-click="userStatus" data-arg="${u.status === 'blocked' ? 'active' : 'blocked'}">${u.status === 'blocked' ? 'رفع مسدودی' : 'مسدود'}</button>` : ''}</div></div>`;
+  let body;
+  if (state.adminTab === 'pending') {
+    body = pend.length ? pend.map(x => `<div class="admin-row"><div>${kindBadge(x)}<strong>${esc(x.title)}</strong><div data-sx="22">${esc(x.seller)} • ${priceText(x)}</div></div><div data-sx="23"><button class="btn btn-brand btn-sm" data-click="approve" data-arg="${x.id}">تایید</button>${DEMO ? '' : `<button class="btn btn-outline btn-sm" data-click="rejectListing" data-arg="${x.id}">رد</button>`}<button class="btn btn-danger btn-sm" data-click="delListing" data-arg="${x.id}">حذف</button></div></div>`).join('') : '<p data-sx="14">صف انتظار خالی است.</p>';
+  } else if (state.adminTab === 'all') {
+    const all = state.listings.filter(x => x.kind !== 'wanted');
+    const st = x => x.status === 'pending' ? 'در انتظار تایید' : x.status === 'rejected' ? 'رد شده' : x.sold ? 'فروخته‌شده' : 'منتشرشده';
+    body = '<button class="btn btn-brand btn-block" data-click="newListing">+ افزودن آگهی</button>' + (all.map(x => `<div class="admin-row"><div><strong>${esc(x.title)}</strong><div data-sx="22">${esc(x.seller)} • ${priceText(x)} • ${st(x)}</div></div><div data-sx="20"><button class="btn btn-outline btn-sm" data-click="detail" data-arg="${x.id}">مشاهده</button><button class="btn btn-brand btn-sm" data-click="edit" data-arg="${x.id}">ویرایش</button><button class="btn btn-danger btn-sm" data-click="delListing" data-arg="${x.id}">حذف</button></div></div>`).join('') || '<p data-sx="14">آگهی‌ای نیست.</p>');
+  } else if (state.adminTab === 'wanted') {
+    const label = x => x.status === 'pending' ? 'در انتظار تایید' : x.status === 'rejected' ? 'رد شده' : x.closed ? 'بسته شده' : 'منتشرشده';
+    body = wantedAll.length ? wantedAll.map(x => `<div class="admin-row"><div><strong>${esc(x.title)}</strong><div data-sx="22">${esc(x.seller)} • ${priceText(x)} • ${label(x)}</div></div><div data-sx="20"><button class="btn btn-outline btn-sm" data-click="detail" data-arg="${x.id}">مشاهده و مدیریت</button>${x.status !== 'published' ? `<button class="btn btn-brand btn-sm" data-click="approve" data-arg="${x.id}">تایید</button>` : ''}${(!DEMO && x.status !== 'rejected') ? `<button class="btn btn-outline btn-sm" data-click="rejectListing" data-arg="${x.id}">رد</button>` : ''}<button class="btn btn-danger btn-sm" data-click="delListing" data-arg="${x.id}">حذف</button></div></div>`).join('') : '<p data-sx="14">هنوز نیازمندی‌ای ثبت نشده است.</p>';
+  } else if (state.adminTab === 'suggestions') {
+    body = await sugAdminHTML();
+  } else if (state.adminTab === 'catalog') {
+    body = await catalogAdminHTML();
+  } else if (state.adminTab === 'chats') {
+    body = await storeChatsHTML();
+  } else if (state.adminTab === 'users') {
+    const sorted = users.slice().sort((a, b) => (b.partnerRequest && b.role === 'customer') - (a.partnerRequest && a.role === 'customer'));
+    body = sorted.length ? sorted.map(userRow).join('') : '<p data-sx="14">کاربری ثبت‌نام نکرده است.</p>';
+  } else {
+    body = (DEMO ? '' : `<form class="admin-row" data-submit="store"><div data-sx="20"><input name="sname" placeholder="نام فروشگاه" required maxlength="60" data-sx="24"><input name="scity" placeholder="شهر" maxlength="40" data-sx="24"></div><button class="btn btn-brand btn-sm" type="submit">افزودن فروشگاه</button></form>`) + state.partners.map(p => `<div class="admin-row"><div><strong>${esc(p.name)}</strong> <span data-sx="22">(${esc(p.city)})</span></div><div>${p.status === 'verified' ? `<label class="check-pill"><input type="checkbox" ${p.autoPublish ? 'checked' : ''} data-change="auto" data-arg="${p.id}"><span>انتشار مستقیم</span></label>` : `<button class="btn btn-brand btn-sm" data-click="verifyP" data-arg="${p.id}">تایید همکار</button>`}</div></div>`).join('');
+  }
+  const note = DEMO ? 'حالت نمایشی: همه‌ی داده‌ها فقط در همین مرورگر هستند و این پنل امنیت واقعی ندارد.' : '';
+  el.innerHTML = `
+    ${note ? `<div class="role-strip admin" data-sx="25">⚠️ ${note}</div>` : ''}
+    <div class="stats-grid">
+      <div class="stat-card" role="button" tabindex="0" data-click="tab" data-arg="all"><div class="stat-val">${pub.length}</div><div class="stat-lbl">آگهی فعال</div></div>
+      <div class="stat-card" role="button" tabindex="0" data-click="tab" data-arg="pending"><div class="stat-val">${pend.length}</div><div class="stat-lbl">آگهی در انتظار تایید</div></div>
+      <div class="stat-card" role="button" tabindex="0" data-click="tab" data-arg="users"><div class="stat-val">${users ? users.length : '—'}</div><div class="stat-lbl">کاربران</div></div>
+      <div class="stat-card" role="button" tabindex="0" data-click="tab" data-arg="users"><div class="stat-val">${reqs}</div><div class="stat-lbl">درخواست همکاری</div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn ${state.adminTab === 'pending' ? 'active' : ''}" data-click="tab" data-arg="pending">آگهی‌ها (${pend.length})</button>
+      <button class="tab-btn ${state.adminTab === 'all' ? 'active' : ''}" data-click="tab" data-arg="all">همه‌ی آگهی‌ها</button>
+<button class="tab-btn ${state.adminTab === 'wanted' ? 'active' : ''}" data-click="tab" data-arg="wanted">نیازمندی‌ها (${wantedAll.length})</button>
+      <button class="tab-btn ${state.adminTab === 'chats' ? 'active' : ''}" data-click="tab" data-arg="chats">چت فروشگاه‌ها</button>
+      <button class="tab-btn ${state.adminTab === 'users' ? 'active' : ''}" data-click="tab" data-arg="users">کاربران و همکاران${reqs ? ' (' + reqs + ')' : ''}</button>
+      <button class="tab-btn ${state.adminTab === 'partners' ? 'active' : ''}" data-click="tab" data-arg="partners">فروشگاه‌ها</button>
+      <button class="tab-btn ${state.adminTab === 'catalog' ? 'active' : ''}" data-click="tab" data-arg="catalog">دسته‌بندی و مشخصات</button>
+      <button class="tab-btn ${state.adminTab === 'suggestions' ? 'active' : ''}" data-click="tab" data-arg="suggestions">پیشنهادها</button>
+    </div>
+    ${body}`;
+}
+// نظارت فقط‌خواندنی مدیر بر گفت‌وگوی آگهی‌های فروشگاهی (هر بازکردن در سرور ثبت می‌شود)
+async function storeChatsHTML() {
+  if (DEMO) return '<p data-sx="14">نظارت بر چت فروشگاه‌ها فقط با سرور واقعی کار می‌کند.</p>';
+  let chats = [];
+  try { chats = (await api('/admin/chats/list', {})).chats; } catch (e) { toast(e.message); }
+  const open = state.adminChat;
+  const rows = chats.map(c => `<div class="admin-row"><div><strong>${esc(c.store)}</strong> ${c.listingKind === 'wanted' ? '<span class="badge wanted">نیازمندی</span>' : ''}<div data-sx="22">${esc(c.listingTitle)} • ${esc(c.other)}</div></div><button class="btn btn-outline btn-sm" data-click="adminChat" data-arg="${c.id}">مشاهده</button></div>${open && open.id === c.id ? `<div class="inline-chat-box"><div class="chat-note">فقط‌خواندنی؛ این بازدید ثبت شد.</div><div class="chat-msgs" data-sx="12">${renderBubbles(open.messages.map(m => ({ mine: m.fromStore, text: m.text, time: m.time })))}</div></div>` : ''}`).join('');
+  return rows || '<p data-sx="14">هنوز گفت‌وگویی روی آگهی‌های فروشگاهی نیست.</p>';
+}
+async function openAdminChat(id) {
+  if (!requireAdmin() || DEMO) return;
+  try { state.adminChat = (await api('/admin/chats/get', { chatId: id })).chat; } catch (e) { toast(e.message); return; }
+  renderAdmin();
+}
+async function setUserRole(phone, role, storeId) {
+  if (!requireAdmin() || !['customer', 'partner'].includes(role)) return;
+  try {
+    if (DEMO) { const u = state.users.find(x => x.phone === phone); if (u) { u.role = role; if (role === 'partner') u.partnerRequest = false; save('users', state.users); } }
+    else await api('/admin/set-role', storeId ? { phone, role, storeId: Number(storeId) } : { phone, role });
+    toast('انجام شد'); renderAdmin();
+  } catch (e) { toast(e.message); }
+}
+async function setUserStatus(phone, status) {
+  if (!requireAdmin() || !['active', 'blocked'].includes(status)) return;
+  try {
+    if (DEMO) { const u = state.users.find(x => x.phone === phone); if (u) { u.status = status; save('users', state.users); } }
+    else await api('/admin/set-status', { phone, status });
+    toast('انجام شد'); renderAdmin();
+  } catch (e) { toast(e.message); }
+}
+async function approve(id) {
+  if (!requireAdmin()) return;
+  try { if (DEMO) { const x = state.listings.find(i => i.id === id); if (x) x.status = 'published'; } else upsertListing((await api('/admin/listings/approve', { id })).listing); }
+  catch (e) { toast(e.message); return; }
+  Data.saveListings(); renderAdmin(); renderListings(); toast('آگهی منتشر شد');
+}
+async function rejectListing(id) {
+  if (!requireAdmin() || DEMO) return;
+  try { upsertListing((await api('/admin/listings/reject', { id })).listing); } catch (e) { toast(e.message); return; }
+  renderAdmin(); toast('آگهی رد شد');
+}
+async function delListing(id) {
+  if (!requireAdmin()) return;
+  try { if (DEMO) state.listings = state.listings.filter(i => i.id !== id); else { await api('/listings/delete', { id }); state.listings = state.listings.filter(i => i.id !== id); } }
+  catch (e) { toast(e.message); return; }
+  Data.saveListings(); renderAdmin(); toast('آگهی حذف شد');
+}
+async function createStore(name, city) {
+  if (!requireAdmin() || DEMO) return;
+  try { await api('/admin/stores/create', { name, city }); await Data.loadStores(); toast('فروشگاه افزوده شد'); renderAdmin(); } catch (e) { toast(e.message); }
+}
+async function verifyP(id) {
+  if (!requireAdmin()) return;
+  try { if (DEMO) { const p = state.partners.find(i => i.id === id); if (p) p.status = 'verified'; } else await api('/admin/stores/verify', { id, verified: true }); await Data.loadStores(); }
+  catch (e) { toast(e.message); return; }
+  Data.savePartners(); renderAdmin(); toast('همکار تایید شد');
+}
+async function toggleAuto(id, v) {
+  if (!requireAdmin()) return;
+  try { if (DEMO) { const p = state.partners.find(i => i.id === id); if (p) p.autoPublish = v; } else await api('/admin/stores/auto-publish', { id, value: v }); }
+  catch (e) { toast(e.message); renderAdmin(); return; }
+  Data.savePartners(); toast('ذخیره شد');
+}
+
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(s => s.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active'); window.scrollTo(0, 0);
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  if (v === 'home') renderListings();
+  if (v === 'partner') renderPartnerPanel();
+  if (v === 'chat') renderChatInbox();
+  if (v === 'admin') renderAdmin();
+}
+
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.view === 'partner') { state.editId = null; state.tempImg = ''; }
+  switchView(b.dataset.view);
+}));
+['topSearch', 'mobSearch'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    state.search = e.target.value;
+    document.getElementById('topSearch').value = state.search;
+    document.getElementById('mobSearch').value = state.search;
+    renderListings();
+  });
+});
+['fBrand', 'fStorage', 'fColor', 'fSale', 'fMin', 'fMax', 'fSort'].forEach(id => document.getElementById(id).addEventListener('change', renderListings));
+['fModel', 'fCity'].forEach(id => document.getElementById(id).addEventListener('input', renderListings));
+
+populateFilters();
+renderRoleStrip();
+updateChatBadge();
+renderListings();
+syncAuthUI(); refreshMe();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal('detailModal'); closeModal('accountModal'); } });
+
+/* رویدادها با واگذاری (بدون onclick داخل HTML) تا CSP بدون 'unsafe-inline' کار کند */
+const CLICK = {
+  kind: a => setKind(a), formKind: a => { state.formKind = a; state.tempImg = ''; renderPartnerPanel(); },
+  toggleClosed: a => toggleClosed(+a), removeOwn: (a, el) => removeOwn(+a, el), adminChat: a => openAdminChat(+a),
+  view: a => switchView(a), auth: () => openAuth(), cat: a => setCat(a), close: a => closeModal(a),
+  filters: () => document.getElementById('advFilters').classList.toggle('open'),
+  backdrop: (a, el, e) => { if (e.target === el) closeModal(a); },
+  detail: a => openDetail(+a, false), openListingChat: a => openListingChat(+a), buyRequest: a => buyRequest(+a),
+  toggleSold: a => toggleSold(+a), approve: a => approve(+a), rejectListing: a => rejectListing(+a), delListing: a => confirm('این آگهی برای همیشه حذف شود؟') && delListing(+a), verifyP: a => verifyP(+a),
+  edit: a => { closeModal('detailModal'); editListing(+a); }, quick: (a, el) => sendInlineMsg(+a, el.dataset.text),
+  thread: a => { state.activeChatId = +a; renderChatInbox(); }, cancelEdit: () => { state.editId = null; renderPartnerPanel(); },
+  makePartner: (a, el) => setUserRole(el.dataset.p, 'partner', el.parentNode.querySelector('.st-sel')?.value),
+  makeCustomer: (a, el) => setUserRole(el.dataset.p, 'customer'), userStatus: (a, el) => setUserStatus(el.dataset.p, a),
+  requestPartner: () => requestPartner(), logout: () => logout(), backToPhone: () => backToPhone(), resend: () => sendCode(true),
+  sugOpen: () => sugOpen(), sugYes: a => sugDecide(a, true), sugNo: a => sugDecide(a, false),
+  sugFilter: a => { const [k, v] = a.split('|'); sugFilter[k] = v; renderAdmin(); },
+  fRules: a => fieldRules(a),
+  tab: a => { state.adminTab = a; renderAdmin(); },
+  newListing: () => { state.editId = null; state.tempImg = ''; switchView('partner'); },
+  catOpen: a => { state.catId = a; renderAdmin(); },
+  catAdd: a => askName(name => catSave('/admin/catalog/category', { name, parentId: a || undefined })),
+  catToggle: a => { const [id, on] = a.split('|'); return catSave('/admin/catalog/category', { id, active: on === '1' }); },
+  catRename: a => askName(name => catSave('/admin/catalog/category', { id: a, name })),
+  fRename: a => askName(name => catSave('/admin/catalog/field', { id: a, name })),
+  ...Object.fromEntries([['fRequired', 'required'], ['fFilter', 'filterable'], ['fActive', 'active']].map(([n, k]) => [n, a => { const [id, v] = a.split('|'); catSave('/admin/catalog/field', { id, [k]: v === '1' }); }])),
+  optAdd: a => askName(label => catSave('/catalog/option-add', { fieldId: a, label })),
+  optRename: a => askName(label => catSave('/admin/catalog/option', { id: a, label })),
+  optApprove: a => catSave('/admin/catalog/option', { id: a, approve: true }),
+  optOff: a => catSave('/admin/catalog/option', { id: a, active: false }),
+  optOn: a => catSave('/admin/catalog/option', { id: a, active: true })
+};
+const SUBMIT = {
+  inline: a => { const i = document.getElementById('inlineInput'); sendInlineMsg(+a, i.value); i.value = ''; },
+  inbox: a => sendInboxMsg(+a), verifyCode: () => verifyCode(), sendCode: () => sendCode(), listing: (a, el, e) => saveListing(e), wanted: (a, el, e) => saveWanted(e), field: (a, el) => catSave('/admin/catalog/field', { categoryId: state.catId, name: el.fname.value, type: el.ftype.value }), store: (a, el) => createStore(el.sname.value, el.scity.value)
+};
+const CHANGE = { img: (a, el, e) => handleImg(e), auto: (a, el) => toggleAuto(+a, el.checked) };
+for (const [type, map] of [['click', CLICK], ['submit', SUBMIT], ['change', CHANGE]]) {
+  document.addEventListener(type, e => {
+    const el = e.target.closest('[data-' + type + ']'); if (!el) return;
+    const name = el.getAttribute('data-' + type); if (!Object.prototype.hasOwnProperty.call(map, name)) return;
+    if (type === 'submit') e.preventDefault();
+    map[name](el.dataset.arg, el, e);
+  });
+}
+
+/* قیمت: جداکننده‌ی «/» و نمایش به حروف؛ مقدار .value همچنان عدد خالص است */
+const PRICE_IDS = ['p_pc', 'p_pp', 'w_budget', 'fMin', 'fMax', 'pgMin', 'pgMax'];
+const priceDigits = t => String(t).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 15);
+function priceWords(n) {
+  if (n === 0) return 'صفر';
+  const one = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه', 'ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+  const ten = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  const hun = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+  const part = x => [hun[Math.floor(x / 100)], ...(x % 100 < 20 ? [one[x % 100]] : [ten[Math.floor(x % 100 / 10)], one[x % 10]])].filter(Boolean).join(' و ');
+  const out = [];
+  ['', 'هزار', 'میلیون', 'میلیارد', 'تریلیون'].forEach((name, i) => { const g = Math.floor(n / 1000 ** i) % 1000; if (g) out.unshift((part(g) + ' ' + name).trim()); });
+  return out.join(' و ');
+}
+function priceInput(el) {
+  if (el.dataset.price) return;
+  el.dataset.price = '1';
+  const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  const start = priceDigits(native.get.call(el));
+  el.type = 'text'; el.inputMode = 'numeric'; el.autocomplete = 'off'; el.style.direction = 'ltr'; el.style.textAlign = 'right';
+  const words = el.id === 'fMin' || el.id === 'fMax' ? null : document.createElement('div');
+  if (words) el.after(words);
+  const show = d => {
+    native.set.call(el, d.replace(/\B(?=(\d{3})+(?!\d))/g, '/'));
+    if (words) words.textContent = d ? priceWords(Number(d)) + ' تومان' : '';
+  };
+  Object.defineProperty(el, 'value', { configurable: true, get: () => priceDigits(native.get.call(el)), set: v => show(priceDigits(v)) });
+  el.addEventListener('input', () => {
+    const raw = native.get.call(el), after = priceDigits('1' + raw.slice(el.selectionStart)).length - 1;
+    show(priceDigits(raw));
+    const text = native.get.call(el); let pos = text.length, seen = 0;
+    while (pos > 0 && seen < after) { if (/\d/.test(text[--pos])) seen++; }
+    el.setSelectionRange(pos, pos);
+  });
+  show(start);
+}
+const priceScan = () => PRICE_IDS.forEach(id => { const el = document.getElementById(id); if (el) priceInput(el); });
+new MutationObserver(priceScan).observe(document.body, { childList: true, subtree: true });
+priceScan();
+</script>
+</body>
+</html>
