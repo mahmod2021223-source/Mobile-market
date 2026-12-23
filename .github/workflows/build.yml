@@ -23,6 +23,7 @@ jobs:
             [ -n "$LINE2" ] && APP_ID="$LINE2"
           fi
           mkdir -p www && cp index.html www/
+          node -e 'const fs=require("fs");let h=fs.readFileSync("www/index.html","utf8");h=h.replace("if(/\\bwv\\b/.test(navigator.userAgent)||","if(false&&");h=h.replace("if(/\\bwv\\b/.test(navigator.userAgent)&&!dkNat())","if(false)");fs.writeFileSync("www/index.html",h);'
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           cat <<EOF > capacitor.config.json
@@ -38,6 +39,11 @@ jobs:
                 "cellstock.ir",
                 "*.cellstock.ir"
               ]
+            },
+            "plugins": {
+              "CapacitorHttp": {
+                "enabled": true
+              }
             }
           }
           EOF
